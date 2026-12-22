@@ -9,12 +9,7 @@ Kayıtlı bir telefon konuşmasını dinleyip iki soruyu yanıtlayan prototip:
 
 > Sonuç kesin hüküm değil, uyarıdır.
 
-
-
 https://github.com/user-attachments/assets/a912892b-0538-4b85-9305-043921323cf0
-
-
-
 
 ## Ana bulgu
 
@@ -71,6 +66,7 @@ flowchart LR
 | TF-IDF | 13/15 (%86,7) | 1/7 | 1/8 |
 
 Geliştirme setindeki 89/90 sonucuna göre belirgin düşüş, kuralların o senaryolara fazla uyduğunu gösterir. Set küçük olduğu için iki yöntem arasındaki fark kesin değildir. Kaçan dört senaryonun üçü demoda "Dikkat" seviyesine girer; sahte teknik destek senaryosu ise tamamen kaçar. Senaryoların bir kısmını bir arkadaşımız, bir kısmını yapay zekâ yazdı. Metinlerden yalnızca tırnak içindeki konuşmalar kullanıldı ve kurallar bu sonuca göre değiştirilmedi.
+
 **Yapay sesle okutulan 20 Türkçe senaryo** (geliştirme setlerinden seçildi)
 
 | Koşul | Kelime hatası (WER) | İçerik kararı doğru | Yapay ses yakalandı |
@@ -98,6 +94,7 @@ Net alınan 10 kayıtta büyük modelin hatası yaklaşık %9'dur. Alçak sesli 
 | TF-IDF, kelimeler | %97,9 | %4,2 | %0,0 |
 
 Kurallar bu senaryolara bakılarak yazıldı, TF-IDF ise çapraz doğrulamayla ölçüldü; karşılaştırma tam adil değildir. TF-IDF'in en belirleyici kelimelerinden biri "ve" çıktı, yani model kısmen yazım tarzını öğrenmiş olabilir. Demoda, nedenini açıklayabildiği için kurallar kullanılıyor.
+
 **Hazır modelle karşılaştırma** (aynı 1000 test sesi)
 
 | Model | Temiz EER | Telefon EER |
@@ -118,6 +115,7 @@ Karşılaştırma bizim modelin lehinedir: model aynı veri setinin eğitim böl
 | + rastgele mikrofon etkisi | %41,0 | %19,0 | 13/15 |
 
 Türkçe test 100 gerçek (FLEURS) ve 100 yapay (MMS-TTS) sesten oluşur. İkinci satırdaki düşük hataya rağmen model, tek kişinin farklı mikrofonla kaydettiği gerçek seslere sahte dedi. Yani kısmen sahteliği değil, veri setinin kayıt koşullarını öğrenmiş olabilir. Bu nedenle bu sayılar gerçek kullanım başarısı olarak okunmamalıdır. Aynı kişinin boğuk kayıtlarında yanlış alarm 0/10'a indi; bu bir iyileşme değil, modelin kayıt kalitesinden etkilendiğinin başka bir göstergesidir.
+
 ## Kurulum
 
 Windows, Python 3.11 ve NVIDIA ekran kartıyla denendi.
@@ -168,6 +166,7 @@ python -m src.voice_test      # seslendirilmiş senaryolar
 
 - **Sahte ses:** ASVspoof 2019 LA. Eğitim 1000 gerçek + 1000 sahte (A01–A06), test 500 gerçek + 500 sahte (A07–A18, A16 hariç). Eğitim ve testte ortak konuşmacı yoktur.
 - **Temsil:** `facebook/wav2vec2-base`, dondurulmuş, 3. katman. Katman yalnızca eğitim verisinde çapraz doğrulamayla seçildi.
+- **Türkçe gerçek ses:** [FLEURS](https://huggingface.co/datasets/google/fleurs) (CC-BY-4.0). **Türkçe yapay ses:** eğitimde edge-tts, testte `facebook/mms-tts-tur` (CC-BY-NC-4.0).
 - **Yazıya çevirme:** `openai/whisper-large-v3-turbo`
 - **Hazır sahte ses modeli:** `abhishtagatya/wav2vec2-base-960h-itw-deepfake`
 
