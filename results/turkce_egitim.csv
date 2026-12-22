@@ -1,0 +1,17 @@
+﻿set,kosul,model,yanlis_alarm,yakalanan,EER_%
+İngilizce test,temiz,eski,11/500,375/500,14.6
+İngilizce test,temiz,yeni,32/500,404/500,13.8
+İngilizce test,telefon,eski,56/500,304/500,23.8
+İngilizce test,telefon,yeni,83/500,354/500,22.4
+Türkçe test,temiz,eski,62/100,37/100,63.0
+Türkçe test,temiz,yeni,30/100,98/100,12.0
+Türkçe test,telefon,eski,41/100,21/100,66.0
+Türkçe test,telefon,yeni,2/100,93/100,3.0
+Kendi sesim,temiz,eski,10/10,-,-
+Kendi sesim,temiz,yeni,10/10,-,-
+Kendi sesim,telefon,eski,10/10,-,-
+Kendi sesim,telefon,yeni,9/10,-,-
+Senaryolar,temiz,eski,-,9/20,-
+Senaryolar,temiz,yeni,-,20/20,-
+Senaryolar,telefon,eski,-,0/20,-
+Senaryolar,telefon,yeni,-,20/20,-

@@ -12,7 +12,7 @@ from src.audio_utils import CLIP_SECONDS, SR, fix_length, load_audio, split_chun
 MODEL_CHOICE = "kendi"  # "hazir" ya da "kendi"
 READY_ID = "abhishtagatya/wav2vec2-base-960h-itw-deepfake"
 FAKE_LABEL = "spoof"
-OWN_PATH = Path("models/acoustic.joblib")
+OWN_PATH = Path("models/acoustic_tr.joblib")
 _ready = None
 _own = None
 

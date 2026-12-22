@@ -1,7 +1,7 @@
 """fusion.py: iki modülün olasılığını tek risk skorunda birleştirir."""
 
-W_FAKE = 0.4
-W_FRAUD = 0.6
+W_FAKE = 0.3
+W_FRAUD = 0.7
 T_DIKKAT = 0.35
 T_YUKSEK = 0.65
 
@@ -27,7 +27,7 @@ def fuse(p_fake: float, p_fraud: float, reasons: list[str]) -> dict:
     risk = risk_score(p_fake, p_fraud)
     all_reasons = list(reasons)
     if p_fake >= 0.5:
-        all_reasons.insert(0, f"Ses yapay üretilmiş olabilir (%{p_fake * 100:.0f})")
+        all_reasons.insert(0, f"Ses yapay üretilmiş olabilir (%{p_fake * 100:.0f}, deneysel)")
     if not all_reasons:
         all_reasons.append("Belirgin bir risk işareti bulunmadı")
 

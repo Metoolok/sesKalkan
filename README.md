@@ -37,7 +37,7 @@ flowchart LR
 ```
 
 - **Semantik modül** sekiz kalıp arar: para talebi, kod/şifre talebi, otorite, aciliyet, tehdit, gizlilik, yakının acil durumu ve ödül. Ağırlıklar `p_dol = 1 - (1-w1)(1-w2)...` ile birleşir.
-- **Risk skoru:** `max(p_dol, 0.4 * p_sahte + 0.6 * p_dol)`. İçerik açıkça dolandırıcılıksa, ses gerçek bir insana ait olsa bile risk yüksek kalır.
+- **Risk skoru:** `max(p_dol, 0.3 * p_sahte + 0.7 * p_dol)`. İçerik açıkça dolandırıcılıksa, ses gerçek bir insana ait olsa bile risk yüksek kalır.
 - **Seviyeler:** 0,35 altı Güvenli, 0,35–0,65 Dikkat, 0,65 ve üstü Yüksek risk.
 
 ## Telefon simülasyonu
@@ -74,6 +74,17 @@ Akustik modül Türkçe yapay seste, özellikle telefon koşulunda zayıftır. S
 
 Karşılaştırma bizim modelin lehinedir: model aynı veri setinin eğitim bölümüyle eğitilmiştir.
 
+## Türkçe akustik denemeler
+
+İngilizce veriyle eğitilen model Türkçede çalışmadı. İki iyileştirme denendi:
+
+| Eğitim | Türkçe temiz EER | Türkçe telefon EER | Kendi kayıtlarımızda yanlış alarm (temiz) |
+|---|---|---|---|
+| Yalnızca İngilizce | %63,0 | %66,0 | 10/10 |
+| İngilizce + Türkçe | %12,0 | %3,0 | 10/10 |
+| + rastgele mikrofon etkisi | %41,0 | %19,0 | 13/15 |
+
+Türkçe test 100 gerçek (FLEURS) ve 100 yapay (MMS-TTS) sesten oluşur. İkinci satırdaki düşük hataya rağmen model, tek kişinin farklı mikrofonla kaydettiği gerçek seslere sahte dedi. Yani kısmen sahteliği değil, veri setinin kayıt koşullarını öğrenmiş olabilir. Bu nedenle bu sayılar gerçek kullanım başarısı olarak okunmamalıdır.
 ## Kurulum
 
 Windows, Python 3.11 ve NVIDIA ekran kartıyla denendi.
@@ -127,7 +138,7 @@ python -m src.voice_test      # seslendirilmiş senaryolar
 
 ## Sınırlamalar
 
-- Akustik model İngilizce veriyle eğitildi, Türkçe yapay seslerde zayıf.
+- Akustik modül Türkçede deneyseldir: farklı mikrofonla kaydedilen gerçek seslere yanlış alarm verebiliyor. Bu yüzden tek başına risk seviyesini yükseltmez.
 - Telefon koşulu simülasyondur, gerçek hat kaydıyla denenmedi.
 - Kural ağırlıkları, füzyon ağırlıkları ve eşikler elle seçildi.
 - Arkadaşlar arasındaki masum kod paylaşımı yanlış alarm verebilir, çünkü gerçek bir dolandırıcılıkla aynı duyulur.

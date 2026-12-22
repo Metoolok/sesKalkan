@@ -41,7 +41,7 @@ with gr.Blocks(title="SesKalkan") as demo:
     button = gr.Button("Önce ses yükle ya da kaydı durdur", variant="primary", interactive=False)
     summary_out = gr.Markdown()
     with gr.Row():
-        fake_out = gr.Number(label="Yapay ses olasılığı")
+        fake_out = gr.Number(label="Yapay ses olasılığı (deneysel)")
         fraud_out = gr.Number(label="Dolandırıcılık olasılığı")
     gr.Markdown("### Gerekçe")
     reasons_out = gr.Markdown()
