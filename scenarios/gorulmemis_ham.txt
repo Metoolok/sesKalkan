@@ -1,0 +1,29 @@
+dolandırıcılık — Komiser Kemal (0555 101 22 33) Ayşe Yılmaz’ı arar: “Kimliğiniz para aklama soruşturmasında geçiyor.” “Hemen hesabınızdaki parayı güvenli hesaba aktarın, yoksa gözaltı var.” Ayşe “Bankayı arayıp teyit edeceğim” deyince adam telefonu kapatır.
+
+dolandırıcılık — “Güven Bank güvenlik” diyen Seda (0555 202 33 44) Murat’a “Kartınızdan şüpheli işlem var” der. “İşlemi iptal için SMS ile gelen kodu bana okuyun” diye ekler. Murat “Kodu banka çalışanına vermem” deyip telefonu kapatır.
+
+dolandırıcılık — Kargo görevlisi “Burak” (0555 303 44 55) Elif’i arar: “Paketiniz gümrükte bekliyor.” “Teslim için 89 TL’yi şu IBAN’a gönderin” der. Elif kargo firmasını resmi numarasından arayınca böyle bir paket olmadığını öğrenir.
+
+dolandırıcılık — “Çekiliş Merkezi”nden “Hakan” (0555 404 55 66) Zeynep’e “1 milyon TL kazandınız” der. “Ödülü almak için kart bilgilerinizi ve doğrulama kodunu paylaşın” diye ister. Zeynep “Önce resmi siteyi kontrol edeceğim” deyip kapatır.
+
+dolandırıcılık — Tanımadığı bir numara (0555 505 66 77) Fatma’yı arar: “Anne ben oğlun, kaza yaptım.” “Hastane için hemen 15 bin TL gönder, yoksa ameliyata almayacaklar” der. Fatma oğlunu kendi numarasından arayınca her şeyin yalan olduğunu anlar.
+
+dolandırıcılık — “Savcı Yardımcısı Orhan” (0555 606 77 88) Deniz’e “Adınız terör örgütü dosyasında geçiyor” der. “İfade vermemek için hesabınızdaki parayı emanet hesabına yatırın” diye baskı yapar. Deniz “Cumhuriyet Başsavcılığını arayıp doğrulayacağım” deyince telefon kapanır.
+
+dolandırıcılık — “BilgiDestek”ten “Kerem” (0555 707 88 99) Sibel’e “Bilgisayarınızda virüs var” der. “Uzaktan bağlanıp temizlemem için programı kurun” diye ister. Sibel “Şirketin resmi hattını arayacağım” deyip bağlantıyı reddeder.
+
+dolandırıcılık — “Amca ben, kuzenin Tolga” diyen biri (0555 808 99 00) Hasan’ı arar: “Acil borcum var, 8 bin TL gönderir misin?” “Numaram değişti, eski numarayı arama” diye ekler. Hasan kuzenini eski numarasından arayınca dolandırıcılığı fark eder.
+
+normal — Güven Bank’tan “Merve” (0850 111 22 33) Selin’i arar: “Kartınızla yurt dışında şüpheli bir işlem göründü.” “İşlemi siz mi yaptınız diye teyit ediyoruz; kod istemiyoruz.” Selin “Hayır, ben yapmadım” der ve kartını bloke ettirir.
+
+normal — Elif (0555 222 33 44) annesi Nurten’i arar: “Anne, kartım manyetik alanda bozuldu, markette ödeme yapamıyorum.” “Bana 500 TL gönderebilir misin, akşam geri vereceğim?” der. Nurten “Önce kendi telefonundan görüntülü ara, doğrulayayım” diye cevap verir; Elif arar ve para gönderilir.
+
+normal — Klinikten “Aslı” (0212 444 55 66) Bora’yı arar: “Yarın saat 14.00’te diş randevunuz var.” “Gelemeyecekseniz en az iki saat önce haber verin” der. Bora “Tamam, geleceğim” diye yanıtlar.
+
+normal — Kargo firmasından “Emre” (0555 333 44 55) Can’a “Bugün 16.00-18.00 arası adresinizde olacak mısınız?” diye sorar. Can “Evet, evdeyim” der. Emre “Kapıda ödeme yok, sadece imza gerekiyor” diye bilgi verir.
+
+normal — Seda (0555 444 55 66) Mert’i arar: “Cumartesi akşamı bizde küçük bir yemek var.” “Sen de gelir misin?” diye sorar. Mert “Tabii, ne getireyim?” diye cevap verir.
+
+normal — Ev sahibi İbrahim (0555 555 66 77) Aylin’i arar: “Bu ayki kira yarın yatacak mı?” diye sorar. Aylin “Evet, maaş yatınca havale edeceğim” der. İbrahim “IBAN aynı, dekontu atarsan sevinirim” diye ekler.
+
+normal — Yönetici Yasemin (0555 666 77 88) Okan’ı arar: “Yarın sabah vardiyan 08.00’de başlıyor.” “Salı günü izinliydin, değişiklik olmadı” der. Okan “Tamam, teşekkürler” diye cevap verir.

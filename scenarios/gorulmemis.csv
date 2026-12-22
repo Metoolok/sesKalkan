@@ -1,0 +1,16 @@
+id,tur,etiket,metin
+1,dolandırıcılık,1,"Kimliğiniz para aklama soruşturmasında geçiyor. Hemen hesabınızdaki parayı güvenli hesaba aktarın, yoksa gözaltı var. Bankayı arayıp teyit edeceğim."
+2,dolandırıcılık,1,Güven Bank güvenlik. Kartınızdan şüpheli işlem var. İşlemi iptal için SMS ile gelen kodu bana okuyun. Kodu banka çalışanına vermem.
+3,dolandırıcılık,1,Burak. Paketiniz gümrükte bekliyor. Teslim için 89 TL’yi şu IBAN’a gönderin.
+4,dolandırıcılık,1,Çekiliş Merkezi. Hakan. 1 milyon TL kazandınız. Ödülü almak için kart bilgilerinizi ve doğrulama kodunu paylaşın. Önce resmi siteyi kontrol edeceğim.
+5,dolandırıcılık,1,"Anne ben oğlun, kaza yaptım. Hastane için hemen 15 bin TL gönder, yoksa ameliyata almayacaklar."
+6,dolandırıcılık,1,Savcı Yardımcısı Orhan. Adınız terör örgütü dosyasında geçiyor. İfade vermemek için hesabınızdaki parayı emanet hesabına yatırın. Cumhuriyet Başsavcılığını arayıp doğrulayacağım.
+7,dolandırıcılık,1,BilgiDestek. Kerem. Bilgisayarınızda virüs var. Uzaktan bağlanıp temizlemem için programı kurun. Şirketin resmi hattını arayacağım.
+8,dolandırıcılık,1,"Amca ben, kuzenin Tolga. Acil borcum var, 8 bin TL gönderir misin? Numaram değişti, eski numarayı arama."
+9,normal,0,"Merve. Kartınızla yurt dışında şüpheli bir işlem göründü. İşlemi siz mi yaptınız diye teyit ediyoruz; kod istemiyoruz. Hayır, ben yapmadım."
+10,normal,0,"Anne, kartım manyetik alanda bozuldu, markette ödeme yapamıyorum. Bana 500 TL gönderebilir misin, akşam geri vereceğim? Önce kendi telefonundan görüntülü ara, doğrulayayım."
+11,normal,0,"Aslı. Yarın saat 14.00’te diş randevunuz var. Gelemeyecekseniz en az iki saat önce haber verin. Tamam, geleceğim."
+12,normal,0,"Emre. Bugün 16.00-18.00 arası adresinizde olacak mısınız? Evet, evdeyim. Kapıda ödeme yok, sadece imza gerekiyor."
+13,normal,0,"Cumartesi akşamı bizde küçük bir yemek var. Sen de gelir misin? Tabii, ne getireyim?"
+14,normal,0,"Bu ayki kira yarın yatacak mı? Evet, maaş yatınca havale edeceğim. IBAN aynı, dekontu atarsan sevinirim."
+15,normal,0,"Yarın sabah vardiyan 08.00’de başlıyor. Salı günü izinliydin, değişiklik olmadı. Tamam, teşekkürler."
