@@ -9,9 +9,8 @@ Kayıtlı bir telefon konuşmasını dinleyip iki soruyu yanıtlayan prototip:
 
 > Sonuç kesin hüküm değil, uyarıdır.
 
-[![SesKalkan demosu](docs/demo.png)](docs/seskalkan_demo.mp4)
+<img width="1900" height="866" alt="demo" src="https://github.com/user-attachments/assets/c02ccf9f-73e7-473a-9ecd-c9a9a2a7db47" />
 
-**[Demo videosunu izle](docs/seskalkan_demo.mp4)** (1 dk 12 sn, altyazılı, sessiz)
 
 ## Ana bulgu
 
