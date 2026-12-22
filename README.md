@@ -116,7 +116,7 @@ pip install torch --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 ```
 
-Eğitilen model depoda yoktur. Demoyu hemen denemek için `src/acoustic.py` içinde `MODEL_CHOICE = "hazir"` yapın, sonra:
+Demonun kullandığı küçük sınıflandırıcı depodadır. Demoyu açmak için:
 
 ```powershell
 python -m app.app
