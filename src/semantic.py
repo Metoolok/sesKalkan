@@ -14,9 +14,10 @@ RULES = [
     ("para_talebi", 0.40, "Para veya havale isteniyor",
      r"\b[iı]ban|papara|havale|\beft\b"
      r"|(para|lira|birikim|bakiye|altın|ücret|borç|borc|tutar)\w*[^.!?]{0,40}"
-     r"(gönder|aktar|yatır|çek|öde|at\b|atar|atabil|atın|teslim)"),
+     r"(gönder|aktar|yatır|çek|öde|at\b|atar|atabil|atın|teslim)"
+     r"|(ziynet|nakit|nakd|altın)\w*[^.!?]{0,80}(teslim|poşet)"),
     ("kod_sifre", 0.55, "Onay kodu veya şifre isteniyor",
-     r"(\bkod|şifre|parola)\w*[^.!?]{0,40}"
+     r"(\bkod|şifre|parola|(doğrulama|onay) numara)\w*[^.!?]{0,40}"
      r"(söyle|oku|paylaş|ilet|verin|verir|gönderin|gönderir|yazın|tuşla|girin)"),
     ("otorite", 0.25, "Arayan kendini resmî bir kurum olarak tanıtıyor",
      r"emniyet|polis|komiser|savcı|jandarma|mahkeme|icra|banka\w*"
@@ -27,15 +28,15 @@ RULES = [
     ("tehdit", 0.40, "Tehdit veya korkutma var",
      r"tutukla|gözaltı|hapis|bloke|haciz|terör|soruşturma|suça karış|dava açıl"),
     ("gizlilik", 0.45, "Görüşmenin gizli tutulması isteniyor",
-     r"kimseye[^.!?]{0,20}(söyleme|anlatma|bahsetme)|gizli\b|aramızda kalsın"),
+     r"kimseye[^.!?]{0,20}(söyleme|anlatma|bahsetme|kelime etme)|gizli\b|aramızda kalsın"),
     ("yakin_acil", 0.30, "Bir yakının zor durumda olduğu söyleniyor",
-     r"kaza (yap|geçir)|başım \w*\s?(dertte|belada)|hastaneye kaldır|ameliyat|karakolda"),
+     r"\bkaza(?!n|k|r)|yaralan|yaralı|çarptı|başım \w*\s?(dertte|belada)|hastaneye kaldır|ameliyat|karakolda"),
     ("odul", 0.30, "Ödül veya çekiliş vaadi var",
      r"kazandınız|çekiliş|ikramiye|hediye çeki"),
 ]
 
 # Zararsız uyarılar: "Şifrenizi kimseyle paylaşmayın", "Onay kodu gerekmiyor"
-SAFE = (r"(\bkod|şifre|parola)\w*(\s+(asla|hiç|kimse\w*|bize|bizimle|telefonda|lütfen))*"
+SAFE = (r"(\bkod|şifre|parola|(doğrulama|onay) numara)\w*(\s+(asla|hiç|kimse\w*|bize|bizimle|telefonda|lütfen))*"
         r"\s+(gerekm\w*|istemi\w*|istemey\w*|istemez|paylaşmayın\w*|söylemeyin\w*|vermeyin\w*)")
 
 
