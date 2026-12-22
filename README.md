@@ -54,8 +54,16 @@ flowchart LR
 |---|---|---|
 | 60 senaryo | 59/60 | Geliştirme seti |
 | 30 senaryo | 30/30 | Hataları görülüp kurallar düzeltildi (önce 28/30), görülmemiş veri sayılmaz |
-| Yeni senaryolar | ölçülecek | Kurallar `kurallar-v1` etiketiyle donduruldu |
+| **15 görülmemiş senaryo** | **11/15** | **Asıl sonuç.** Kurallar önceden `kurallar-v1` etiketiyle donduruldu |
 
+**Görülmemiş senaryolar** (8 dolandırıcılık, 7 normal; bir kez ölçüldü)
+
+| Yöntem | Doğru | Yanlış alarm | Kaçırma |
+|---|---|---|---|
+| Kurallar | 11/15 (%73,3) | 0/7 | 4/8 |
+| TF-IDF | 13/15 (%86,7) | 1/7 | 1/8 |
+
+Geliştirme setindeki 89/90 sonucuna göre belirgin düşüş, kuralların o senaryolara fazla uyduğunu gösterir. Set küçük olduğu için iki yöntem arasındaki fark kesin değildir. Kaçan dört senaryonun üçü demoda "Dikkat" seviyesine girer; sahte teknik destek senaryosu ise tamamen kaçar. Senaryolardan yalnızca tırnak içindeki konuşmalar kullanıldı ve kurallar bu sonuca göre değiştirilmedi.
 **Yapay sesle okutulan 20 Türkçe senaryo** (geliştirme setlerinden seçildi)
 
 | Koşul | Kelime hatası (WER) | İçerik kararı doğru | Yapay ses yakalandı |
@@ -164,6 +172,7 @@ python -m src.voice_test      # seslendirilmiş senaryolar
 - Kural ağırlıkları, füzyon ağırlıkları ve eşikler elle seçildi.
 - Arkadaşlar arasındaki masum kod paylaşımı yanlış alarm verebilir, çünkü gerçek bir dolandırıcılıkla aynı duyulur.
 - Türkçe sonuçlar az sayıda senaryoya dayanır.
+- Kurallar "TL" ile yazılan tutarları ve uzaktan bağlantı/program kurdurma taleplerini henüz tanımıyor.
 - Gerçek zamanlı dinleme, mobil uygulama ve operatör entegrasyonu kapsam dışıdır.
 
 ## Etik
