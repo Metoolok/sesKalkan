@@ -1,1 +1,141 @@
-# sesKalkan
+# SesKalkan
+
+Kayıtlı bir telefon konuşmasını dinleyip iki soruyu yanıtlayan prototip:
+
+1. **Ses yapay zekâyla mı üretildi?** (akustik modül)
+2. **Konuşma dolandırıcılık içeriyor mu?** (semantik modül)
+
+İki yanıtı birleştirir ve **gerekçeli bir risk seviyesi** verir: Güvenli, Dikkat veya Yüksek risk.
+
+> Sonuç kesin hüküm değil, uyarıdır.
+
+## Ana bulgu
+
+Temiz kayıtlarla eğitilen sahte ses modeli, telefon sesinde ciddi biçimde bozuluyor. Eğitim verisinin yarısını telefon kalitesine çevirmek, kaybın yaklaşık yarısını geri kazandırıyor.
+
+| Deney | Eğitim | Test | EER | %95 güven aralığı |
+|---|---|---|---|---|
+| A | Temiz | Temiz | **%11,4** | 9,6 – 13,6 |
+| B | Temiz | Telefon | **%37,0** | 33,5 – 40,0 |
+| C | Yarısı telefon | Telefon | **%23,8** | 21,4 – 26,8 |
+| Ek | Yarısı telefon | Temiz | %14,6 | 12,6 – 17,1 |
+
+*EER: yanlış alarm ile kaçırma oranının eşitlendiği hata oranı. Düşük olması iyidir, %50 rastgele tahmindir.*
+
+Test setindeki sahte sesler, modelin eğitimde hiç görmediği yöntemlerle üretilmiştir.
+
+## Sistem nasıl çalışır?
+
+```mermaid
+flowchart LR
+    S["Ses kaydı"] --> A["Akustik modül<br/>wav2vec 2.0 + lojistik regresyon"]
+    S --> W["Whisper<br/>konuşmayı yazıya çevirir"]
+    W --> K["Semantik modül<br/>8 dolandırıcılık kalıbı"]
+    A -->|p_sahte| F["Füzyon"]
+    K -->|p_dol| F
+    F --> R["Risk seviyesi + gerekçe"]
+```
+
+- **Semantik modül** sekiz kalıp arar: para talebi, kod/şifre talebi, otorite, aciliyet, tehdit, gizlilik, yakının acil durumu ve ödül. Ağırlıklar `p_dol = 1 - (1-w1)(1-w2)...` ile birleşir.
+- **Risk skoru:** `max(p_dol, 0.4 * p_sahte + 0.6 * p_dol)`. İçerik açıkça dolandırıcılıksa, ses gerçek bir insana ait olsa bile risk yüksek kalır.
+- **Seviyeler:** 0,35 altı Güvenli, 0,35–0,65 Dikkat, 0,65 ve üstü Yüksek risk.
+
+## Telefon simülasyonu
+
+16 kHz → 8 kHz → 300–3400 Hz filtre → μ-law (G.711, 8 bit) → 10–25 dB SNR gürültü → 16 kHz
+
+![Temiz ses ve telefon simülasyonu](docs/spektrogram.png)
+
+## Diğer sonuçlar
+
+**Türkçe dolandırıcılık kuralları (metin üzerinde)**
+
+| Set | Doğru | Not |
+|---|---|---|
+| 60 senaryo | 59/60 | Geliştirme seti |
+| 30 senaryo | 30/30 | Hataları görülüp kurallar düzeltildi (önce 28/30), görülmemiş veri sayılmaz |
+| Yeni senaryolar | ölçülecek | Kurallar `kurallar-v1` etiketiyle donduruldu |
+
+**Yapay sesle okutulan 20 Türkçe senaryo** (geliştirme setlerinden seçildi)
+
+| Koşul | Kelime hatası (WER) | İçerik kararı doğru | Yapay ses yakalandı |
+|---|---|---|---|
+| Temiz | %11,8 | 20/20 | 9/20 |
+| Telefon | %13,9 | 20/20 | 0/20 |
+
+Akustik modül Türkçe yapay seste, özellikle telefon koşulunda zayıftır. Semantik modül bu örneklerde açığı kapatmıştır.
+
+**Hazır modelle karşılaştırma** (aynı 1000 test sesi)
+
+| Model | Temiz EER | Telefon EER |
+|---|---|---|
+| Hazır model | %33,4 | %50,8 |
+| Bu projedeki model | %14,6 | %23,8 |
+
+Karşılaştırma bizim modelin lehinedir: model aynı veri setinin eğitim bölümüyle eğitilmiştir.
+
+## Kurulum
+
+Windows, Python 3.11 ve NVIDIA ekran kartıyla denendi.
+
+```powershell
+git clone https://github.com/Metoolok/sesKalkan.git
+cd sesKalkan
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+pip install -r requirements.txt
+```
+
+Eğitilen model depoda yoktur. Demoyu hemen denemek için `src/acoustic.py` içinde `MODEL_CHOICE = "hazir"` yapın, sonra:
+
+```powershell
+python -m app.app
+```
+
+İlk çalıştırmada modeller internetten iner.
+
+## Deneyleri tekrarlama
+
+1. [ASVspoof 2019](https://zenodo.org/records/6906306) kaydından `LA.zip` dosyasını indirip `C:\Veri` içine açın. Farklı bir klasör için `src/data_prep.py` içindeki `LA_ROOT` değerini değiştirin.
+2. Sırayla çalıştırın:
+
+```powershell
+python -m src.data_prep       # dengeli eğitim ve test listeleri
+python -m src.embeddings      # wav2vec 2.0 temsilleri
+python -m src.experiments     # A, B, C deneyleri ve model
+python -m src.evaluate_rules  # Türkçe kurallar
+python -m src.voice_test      # seslendirilmiş senaryolar
+```
+
+## Klasörler
+
+| Klasör | İçerik |
+|---|---|
+| `src/` | Modüller, telefon simülasyonu ve deneyler |
+| `app/` | Gradio demosu ve ses kayıt sayfası |
+| `scenarios/` | Türkçe telefon senaryoları |
+| `results/` | Sonuç tabloları |
+| `docs/` | Görseller |
+
+## Veri ve modeller
+
+- **Sahte ses:** ASVspoof 2019 LA. Eğitim 1000 gerçek + 1000 sahte (A01–A06), test 500 gerçek + 500 sahte (A07–A18, A16 hariç). Eğitim ve testte ortak konuşmacı yoktur.
+- **Temsil:** `facebook/wav2vec2-base`, dondurulmuş, 3. katman. Katman yalnızca eğitim verisinde çapraz doğrulamayla seçildi.
+- **Yazıya çevirme:** `openai/whisper-small`
+- **Hazır sahte ses modeli:** `abhishtagatya/wav2vec2-base-960h-itw-deepfake`
+
+## Sınırlamalar
+
+- Akustik model İngilizce veriyle eğitildi, Türkçe yapay seslerde zayıf.
+- Telefon koşulu simülasyondur, gerçek hat kaydıyla denenmedi.
+- Kural ağırlıkları, füzyon ağırlıkları ve eşikler elle seçildi.
+- Arkadaşlar arasındaki masum kod paylaşımı yanlış alarm verebilir, çünkü gerçek bir dolandırıcılıkla aynı duyulur.
+- Türkçe sonuçlar az sayıda senaryoya dayanır.
+- Gerçek zamanlı dinleme, mobil uygulama ve operatör entegrasyonu kapsam dışıdır.
+
+## Etik
+
+- Klon ses yalnızca kendi sesimizden ya da yazılı izin veren gönüllülerden üretilir.
+- Kimsenin sesi izinsiz kopyalanmaz, ses kayıtları depoda paylaşılmaz.
+- Senaryolardaki isim ve bilgiler uydurmadır.
