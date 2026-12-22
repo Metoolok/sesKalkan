@@ -9,6 +9,10 @@ Kayıtlı bir telefon konuşmasını dinleyip iki soruyu yanıtlayan prototip:
 
 > Sonuç kesin hüküm değil, uyarıdır.
 
+[![SesKalkan demosu](docs/demo.png)](docs/seskalkan_demo.mp4)
+
+**[Demo videosunu izle](docs/seskalkan_demo.mp4)** (1 dk 12 sn, altyazılı, sessiz)
+
 ## Ana bulgu
 
 Temiz kayıtlarla eğitilen sahte ses modeli, telefon sesinde ciddi biçimde bozuluyor. Eğitim verisinin yarısını telefon kalitesine çevirmek, kaybın yaklaşık yarısını geri kazandırıyor.
