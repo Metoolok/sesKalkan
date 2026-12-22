@@ -63,7 +63,7 @@ flowchart LR
 | Kurallar | 11/15 (%73,3) | 0/7 | 4/8 |
 | TF-IDF | 13/15 (%86,7) | 1/7 | 1/8 |
 
-Geliştirme setindeki 89/90 sonucuna göre belirgin düşüş, kuralların o senaryolara fazla uyduğunu gösterir. Set küçük olduğu için iki yöntem arasındaki fark kesin değildir. Kaçan dört senaryonun üçü demoda "Dikkat" seviyesine girer; sahte teknik destek senaryosu ise tamamen kaçar. Senaryolardan yalnızca tırnak içindeki konuşmalar kullanıldı ve kurallar bu sonuca göre değiştirilmedi.
+Geliştirme setindeki 89/90 sonucuna göre belirgin düşüş, kuralların o senaryolara fazla uyduğunu gösterir. Set küçük olduğu için iki yöntem arasındaki fark kesin değildir. Kaçan dört senaryonun üçü demoda "Dikkat" seviyesine girer; sahte teknik destek senaryosu ise tamamen kaçar. Senaryoların bir kısmını bir arkadaşımız, bir kısmını yapay zekâ yazdı. Metinlerden yalnızca tırnak içindeki konuşmalar kullanıldı ve kurallar bu sonuca göre değiştirilmedi.
 **Yapay sesle okutulan 20 Türkçe senaryo** (geliştirme setlerinden seçildi)
 
 | Koşul | Kelime hatası (WER) | İçerik kararı doğru | Yapay ses yakalandı |
