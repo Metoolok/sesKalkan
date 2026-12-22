@@ -1,55 +1,63 @@
 """acoustic.py: sesin yapay zekâyla üretilmiş olma olasılığını verir."""
-import random
-import sys
 from pathlib import Path
 
+import joblib
 import numpy as np
+import torch
+from transformers import pipeline
 
-from src.audio_utils import SR, load_audio, split_chunks
+from src import embeddings
+from src.audio_utils import CLIP_SECONDS, SR, fix_length, load_audio, split_chunks, trim_silence
 
-MODEL_ID = "abhishtagatya/wav2vec2-base-960h-itw-deepfake"
+MODEL_CHOICE = "kendi"  # "hazir" ya da "kendi"
+READY_ID = "abhishtagatya/wav2vec2-base-960h-itw-deepfake"
 FAKE_LABEL = "spoof"
-CHUNK_SECONDS = 4
-LA_ROOT = Path("C:/Veri/LA")
-_clf = None
+OWN_PATH = Path("models/acoustic.joblib")
+_ready = None
+_own = None
 
 
-def get_model():
-    global _clf
-    if _clf is None:
-        import torch
-        from transformers import pipeline
+def ready_scores(clips: list[np.ndarray]) -> np.ndarray:
+    global _ready
+    if _ready is None:
         device = "cuda" if torch.cuda.is_available() else "cpu"
-        _clf = pipeline("audio-classification", model=MODEL_ID, device=device)
-        labels = _clf.model.config.id2label
-        if FAKE_LABEL not in labels.values():
-            raise ValueError(f"'{FAKE_LABEL}' etiketi modelde yok: {labels}")
-    return _clf
+        _ready = pipeline("audio-classification", model=READY_ID, device=device)
+    results = _ready([{"raw": c, "sampling_rate": SR} for c in clips], batch_size=16)
+    return np.array([next(r["score"] for r in res if r["label"] == FAKE_LABEL) for res in results])
 
 
-def fake_probability(audio: np.ndarray) -> float:
-    clf = get_model()
-    scores = []
-    for chunk in split_chunks(audio, CHUNK_SECONDS):
-        result = clf({"raw": chunk, "sampling_rate": SR})
-        scores.append(next(r["score"] for r in result if r["label"] == FAKE_LABEL))
-    return float(np.mean(scores))
+def own_scores(clips: list[np.ndarray]) -> np.ndarray:
+    global _own
+    if _own is None:
+        _own = (joblib.load(OWN_PATH), *embeddings.load_model())
+    saved, model, device = _own
+    x = np.concatenate([embeddings.embed(clips[i:i + 16], model, device)
+                        for i in range(0, len(clips), 16)])
+    return saved["model"].predict_proba(x[:, saved["layer"]])[:, 1]
 
 
-def check_on_asvspoof(n: int = 20) -> None:
-    protocol = LA_ROOT / "ASVspoof2019_LA_cm_protocols" / "ASVspoof2019.LA.cm.train.trn.txt"
-    rows = [line.split() for line in protocol.read_text().splitlines()]
-    random.seed(42)
-    for label in ("bonafide", "spoof"):
-        names = random.sample([r[1] for r in rows if r[-1] == label], n)
-        folder = LA_ROOT / "ASVspoof2019_LA_train" / "flac"
-        p = np.array([fake_probability(load_audio(str(folder / f"{x}.flac"))) for x in names])
-        print(f"{label:9} ortalama p_sahte={p.mean():.2f}  sahte denen: {(p >= 0.5).sum()}/{n}")
+def fake_probability(audio: np.ndarray, choice: str = MODEL_CHOICE) -> float:
+    clips = [fix_length(c) for c in split_chunks(trim_silence(audio), CLIP_SECONDS)]
+    scores = own_scores(clips) if choice == "kendi" else ready_scores(clips)
+    return float(scores.mean())
 
 
 if __name__ == "__main__":
-    print("Etiketler:", get_model().model.config.id2label)
-    if len(sys.argv) > 1:
-        print(f"p_sahte = {fake_probability(load_audio(sys.argv[1])):.2f}")
-    else:
-        check_on_asvspoof()
+    import pandas as pd
+    from src.metrics import compute_eer
+    from src.telephone import simulate_phone
+    test = pd.read_csv("data/test.csv")
+    y = test["label"].to_numpy()
+    clean = [fix_length(trim_silence(load_audio(p))) for p in test["path"]]
+    phone = [simulate_phone(a, seed=embeddings.SEED_START["test"] + i) for i, a in enumerate(clean)]
+    print("model  kosul    EER    yanlış alarm  kaçırma (eşik 0,5)")
+    for name, score in (("hazir", ready_scores), ("kendi", own_scores)):
+        for condition, clips in (("temiz", clean), ("telefon", phone)):
+            p = score(clips)
+            print(f"{name:6} {condition:8} %{compute_eer(y, p)[0] * 100:<5.1f} "
+                  f"%{(p[y == 0] >= 0.5).mean() * 100:<12.1f} %{(p[y == 1] < 0.5).mean() * 100:.1f}")
+    sample = Path("data/deneme.mp3")
+    if sample.exists():
+        audio = load_audio(str(sample))
+        for choice in ("hazir", "kendi"):
+            print(f"Türkçe yapay ses, {choice}: {fake_probability(audio, choice):.2f}")

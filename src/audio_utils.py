@@ -1,11 +1,13 @@
-"""audio_utils.py: sesi 16 kHz mono okur ve parçalara böler."""
-import sys
+"""audio_utils.py: sesi okur, parçalar, sessizliği kırpar, uzunluğu sabitler."""
+from pathlib import Path
 
 import librosa
 import numpy as np
 
 SR = 16000
 MIN_SECONDS = 0.5
+CLIP_SECONDS = 4
+TOP_DB = 30
 
 
 def load_audio(path: str) -> np.ndarray:
@@ -23,15 +25,32 @@ def split_chunks(audio: np.ndarray, seconds: float) -> list[np.ndarray]:
     return chunks
 
 
-if __name__ == "__main__":
-    fake_audio = np.zeros(int(8.2 * SR), dtype=np.float32)
-    lengths = [len(c) / SR for c in split_chunks(fake_audio, 4)]
-    print("8.2 sn ses, 4 sn parçalar:", lengths)
+def trim_silence(audio: np.ndarray) -> np.ndarray:
+    trimmed, _ = librosa.effects.trim(audio, top_db=TOP_DB)
+    return trimmed if len(trimmed) > 0 else audio
 
-    if len(sys.argv) > 1:
-        audio = load_audio(sys.argv[1])
-        print("Örnek sayısı:", len(audio))
-        print(f"Süre: {len(audio) / SR:.2f} sn")
-        print("Veri tipi:", audio.dtype, " Boyut:", audio.shape)
-        print(f"En küçük / en büyük: {audio.min():.2f} / {audio.max():.2f}")
-        print("Parça sayısı (4 sn):", len(split_chunks(audio, 4)))
+
+def fix_length(audio: np.ndarray, seconds: float = CLIP_SECONDS) -> np.ndarray:
+    size = int(seconds * SR)
+    if len(audio) < size:
+        repeat = int(np.ceil(size / len(audio)))
+        audio = np.tile(audio, repeat)
+    return audio[:size]
+
+
+if __name__ == "__main__":
+    silence = np.zeros(SR, dtype=np.float32)
+    tone = 0.5 * np.sin(2 * np.pi * 440 * np.arange(2 * SR) / SR).astype(np.float32)
+    audio = np.concatenate([silence, tone, silence])
+    trimmed = trim_silence(audio)
+    print(f"Önce {len(audio) / SR:.2f} sn, kırpınca {len(trimmed) / SR:.2f} sn, "
+          f"sabitlenince {len(fix_length(trimmed)) / SR:.2f} sn")
+
+    if Path("data/train.csv").exists():
+        import pandas as pd
+        df = pd.read_csv("data/train.csv")
+        for label, name in ((0, "gerçek"), (1, "sahte")):
+            sounds = [load_audio(p) for p in df[df.label == label]["path"][:200]]
+            before = np.mean([len(a) for a in sounds]) / SR
+            after = np.mean([len(trim_silence(a)) for a in sounds]) / SR
+            print(f"{name:6} ortalama süre {before:.2f} sn, kırpılan sessizlik {before - after:.2f} sn")
