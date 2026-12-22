@@ -1,0 +1,6 @@
+__pycache__/
+data/
+models/
+*.wav
+*.mp3
+*.flac
