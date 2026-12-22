@@ -1,0 +1,5 @@
+﻿model,kosul,ses,WER_%
+whisper-small,temiz,10,154.1
+whisper-small,telefon,10,90.0
+whisper-large-v3-turbo,temiz,10,52.3
+whisper-large-v3-turbo,telefon,10,336.3

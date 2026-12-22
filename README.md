@@ -60,11 +60,29 @@ flowchart LR
 
 | Koşul | Kelime hatası (WER) | İçerik kararı doğru | Yapay ses yakalandı |
 |---|---|---|---|
-| Temiz | %11,8 | 20/20 | 9/20 |
-| Telefon | %13,9 | 20/20 | 0/20 |
+| Temiz | %9,5 | 20/20 | 20/20 |
+| Telefon | %9,5 | 20/20 | 20/20 |
 
-Akustik modül Türkçe yapay seste, özellikle telefon koşulunda zayıftır. Semantik modül bu örneklerde açığı kapatmıştır.
+Bu sesler, akustik modelin Türkçe eğitiminde kullanılan ses üreticisiyle hazırlandı. Bu yüzden son sütun kolay bir sınavdır; görülmemiş üreticiyle sonuç aşağıdadır.
 
+**Gerçek insan sesinde yazıya çevirme** (tek kişi, 15 kayıt)
+
+| Model | Kelime hatası, temiz | Kelime hatası, telefon |
+|---|---|---|
+| whisper-small | %34,6 | %54,6 |
+| whisper-large-v3-turbo | %19,8 | %35,0 |
+
+Net alınan 10 kayıtta büyük modelin hatası yaklaşık %9'dur. Alçak sesli ve boğuk 10 kayıtta %52'ye çıkmıştır.
+
+**Kurallar ve TF-IDF** (90 geliştirme senaryosu)
+
+| Yöntem | Doğruluk | Yanlış alarm | Kaçırma |
+|---|---|---|---|
+| Kurallar | %98,9 | %2,2 | %0,0 |
+| TF-IDF, harf parçaları | %98,2 | %1,5 | %2,0 |
+| TF-IDF, kelimeler | %97,9 | %4,2 | %0,0 |
+
+Kurallar bu senaryolara bakılarak yazıldı, TF-IDF ise çapraz doğrulamayla ölçüldü; karşılaştırma tam adil değildir. TF-IDF'in en belirleyici kelimelerinden biri "ve" çıktı, yani model kısmen yazım tarzını öğrenmiş olabilir. Demoda, nedenini açıklayabildiği için kurallar kullanılıyor.
 **Hazır modelle karşılaştırma** (aynı 1000 test sesi)
 
 | Model | Temiz EER | Telefon EER |
@@ -84,7 +102,7 @@ Karşılaştırma bizim modelin lehinedir: model aynı veri setinin eğitim böl
 | İngilizce + Türkçe | %12,0 | %3,0 | 10/10 |
 | + rastgele mikrofon etkisi | %41,0 | %19,0 | 13/15 |
 
-Türkçe test 100 gerçek (FLEURS) ve 100 yapay (MMS-TTS) sesten oluşur. İkinci satırdaki düşük hataya rağmen model, tek kişinin farklı mikrofonla kaydettiği gerçek seslere sahte dedi. Yani kısmen sahteliği değil, veri setinin kayıt koşullarını öğrenmiş olabilir. Bu nedenle bu sayılar gerçek kullanım başarısı olarak okunmamalıdır.
+Türkçe test 100 gerçek (FLEURS) ve 100 yapay (MMS-TTS) sesten oluşur. İkinci satırdaki düşük hataya rağmen model, tek kişinin farklı mikrofonla kaydettiği gerçek seslere sahte dedi. Yani kısmen sahteliği değil, veri setinin kayıt koşullarını öğrenmiş olabilir. Bu nedenle bu sayılar gerçek kullanım başarısı olarak okunmamalıdır. Aynı kişinin boğuk kayıtlarında yanlış alarm 0/10'a indi; bu bir iyileşme değil, modelin kayıt kalitesinden etkilendiğinin başka bir göstergesidir.
 ## Kurulum
 
 Windows, Python 3.11 ve NVIDIA ekran kartıyla denendi.
@@ -116,6 +134,8 @@ python -m src.data_prep       # dengeli eğitim ve test listeleri
 python -m src.embeddings      # wav2vec 2.0 temsilleri
 python -m src.experiments     # A, B, C deneyleri ve model
 python -m src.evaluate_rules  # Türkçe kurallar
+python -m src.turkish_data    # Türkçe gerçek ve yapay sesler
+python -m src.turkish_train   # demodaki akustik model
 python -m src.voice_test      # seslendirilmiş senaryolar
 ```
 
@@ -133,12 +153,13 @@ python -m src.voice_test      # seslendirilmiş senaryolar
 
 - **Sahte ses:** ASVspoof 2019 LA. Eğitim 1000 gerçek + 1000 sahte (A01–A06), test 500 gerçek + 500 sahte (A07–A18, A16 hariç). Eğitim ve testte ortak konuşmacı yoktur.
 - **Temsil:** `facebook/wav2vec2-base`, dondurulmuş, 3. katman. Katman yalnızca eğitim verisinde çapraz doğrulamayla seçildi.
-- **Yazıya çevirme:** `openai/whisper-small`
+- **Yazıya çevirme:** `openai/whisper-large-v3-turbo`
 - **Hazır sahte ses modeli:** `abhishtagatya/wav2vec2-base-960h-itw-deepfake`
 
 ## Sınırlamalar
 
 - Akustik modül Türkçede deneyseldir: farklı mikrofonla kaydedilen gerçek seslere yanlış alarm verebiliyor. Bu yüzden tek başına risk seviyesini yükseltmez.
+- Alçak sesli ya da boğuk konuşmada yazıya çevirme bozulur ve dolandırıcılık kaçırılabilir.
 - Telefon koşulu simülasyondur, gerçek hat kaydıyla denenmedi.
 - Kural ağırlıkları, füzyon ağırlıkları ve eşikler elle seçildi.
 - Arkadaşlar arasındaki masum kod paylaşımı yanlış alarm verebilir, çünkü gerçek bir dolandırıcılıkla aynı duyulur.

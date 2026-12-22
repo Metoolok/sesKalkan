@@ -18,6 +18,8 @@ SENTENCES = [
     "Doktor randevum perşembe günü öğleden sonra. İşim erken biterse kütüphaneye geçer, orada ders çalışırım.",
     "Yemeği fırına koydum, yarım saate hazır olur. Sen de gelirken yoğurt ve biraz da maydanoz alır mısın?",
     "Sınavlar bitince birkaç gün köye gideceğim. Dedemle bahçede çalışmayı ve sessizliği gerçekten çok özledim.",
+    "İyi günler, bankanızın güvenlik biriminden arıyorum. Hesabınızdan şüpheli bir işlem yapılmış. "
+    "İptal etmek için telefonunuza gelen kodu hemen bana söyleyin, bunu kimseye anlatmayın.",
 ]
 
 
@@ -25,7 +27,7 @@ def next_view():
     OUT.mkdir(parents=True, exist_ok=True)
     left = [i for i in range(1, len(SENTENCES) + 1) if not (OUT / f"ben_{i:02}.wav").exists()]
     if not left:
-        return 0, "## Bitti, 10 kayıt da hazır. Bu sayfayı kapatabilirsin.", None
+        return 0, "## Bitti, kayıtların hepsi hazır. Bu sayfayı kapatabilirsin.", None
     return left[0], f"## Cümle {left[0]} / {len(SENTENCES)}\n### {SENTENCES[left[0] - 1]}", None
 
 

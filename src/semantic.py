@@ -6,7 +6,7 @@ import numpy as np
 
 from src.audio_utils import SR, load_audio, split_chunks
 
-ASR_MODEL = "openai/whisper-small"
+ASR_MODEL = "openai/whisper-large-v3-turbo"
 _asr = None
 
 # (kalıp adı, ağırlık, ekranda görünen gerekçe, regex)
