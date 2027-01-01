@@ -14,9 +14,11 @@
 | Aşama | Durum |
 |---|---|
 | Kayıttan analiz, adım adım risk, gerekçe ve rapor | Hazır |
-| Görülmemiş en az 40 senaryoda bağımsız ölçüm | Sırada |
+| Mikrofonla canlı dinleme | Hazır, gerçek telefon görüşmesinde ölçülmedi |
+| Anlam katmanı | Yazıldı, eşiği seçilince açılacak |
+| Başkalarının yazdığı en az 40 senaryoda bağımsız ölçüm | Düzen hazır, senaryolar toplanacak |
 | Gönüllülerle küçük pilot | Planlandı, henüz yapılmadı |
-| Canlı aramaya bağlanma (telefon içinde veya operatör tarafında) | Araştırılacak |
+| Telefon hattına doğrudan bağlanma (telefon içinde veya operatör tarafında) | Araştırılacak |
 
 ## Pilot planı
 
@@ -31,7 +33,7 @@ Bu bölüm hukuki görüş değildir; gerçek kullanımdan önce bir hukukçuya 
 
 - Görüşme içeriği kişisel veridir. Canlı kullanımda açık rıza, aydınlatma ve saklama süresi KVKK'ya göre netleştirilmelidir.
 - Görüşmenin diğer tarafının hakları da vardır. Kayıt ve dinleme kuralları ayrıca değerlendirilmelidir.
-- Tasarım tercihi: işleme cihazda yapılır, ses saklanmaz, kullanıcı özelliği kendisi açar.
+- Tasarım tercihi: işleme cihazda yapılır, geçici ses dosyaları silinir, kullanıcı özelliği kendisi açar.
 
 ## Riskler
 
@@ -40,5 +42,5 @@ Bu bölüm hukuki görüş değildir; gerçek kullanımdan önce bir hukukçuya 
 | Yanlış alarm güveni azaltır | İki seviyeli uyarı, her uyarıda neden, "Yüksek risk" için daha yüksek eşik |
 | Dolandırıcılar kalıpları öğrenir | Güçlü kalıplar varken riski düşüren cümleler yok sayılır; kurallar düzenli güncellenmeli |
 | Kullanıcı "Güvenli" yazısına fazla güvenir | Ekranda garanti olmadığı ve kurumu kendin arama önerisi yazar |
-| Yapay ses tespiti yanılır | Modül deneyseldir, tek başına seviyeyi yükseltmez |
+| Yapay ses tespiti yanılır | Skor riske katılmaz, yalnızca bilgi olarak gösterilir |
 | Yazıya çevirme bozulur | Metin kullanıcıya gösterilir; boğuk ses sınırlama olarak belirtilir |
