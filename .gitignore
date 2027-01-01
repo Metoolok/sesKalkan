@@ -1,6 +1,8 @@
 __pycache__/
 data/
-models/
+models/*
+!models/acoustic_tr.joblib
+!models/anlam.json
 *.wav
 *.mp3
 *.flac
