@@ -10,6 +10,7 @@ RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/wh
 COPY app app
 COPY src src
 COPY models models
+COPY scenarios scenarios
 RUN mkdir -p /home/app/.cache && chown -R app /home/app/.cache
 USER app
 ENV GRADIO_SERVER_NAME=0.0.0.0 GRADIO_ANALYTICS_ENABLED=False

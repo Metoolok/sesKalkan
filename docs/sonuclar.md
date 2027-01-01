@@ -2,32 +2,66 @@
 
 Bu sayfa, README'deki özetin arkasındaki bütün deneyleri içerir. Kısa bilgi için [README](../README.md) yeterlidir.
 
-## Erken uyarı (v1.0.0)
+## Erken uyarı (v1.1.0, kurallar v3)
 
-Metinler cümle cümle verildi; sistem her adımda yalnızca o ana kadar söylenenleri gördü. Para, kod, değerli eşya ya da program kurulumu istenen ilk cümle `scenarios/talep_anlari.csv` dosyasında yapay zekâ yardımıyla elle işaretlendi, kurallarla bulunmadı.
+Metinler cümle cümle verildi; sistem her adımda yalnızca o ana kadar söylenenleri gördü. Para, kod, değerli eşya ya da program kurulumu istenen ilk cümle `scenarios/talep_anlari.csv` dosyasında yapay zekâ yardımıyla elle işaretlendi, kurallarla bulunmadı. Anlam katmanı kapalıydı.
 
 | Set | Seviye | Talepten önce | Talep cümlesinde | Sonra | Uyarı yok | Normalde uyarı |
 |---|---|---|---|---|---|---|
-| Geliştirme (60) | Dikkat | 25/30 | 5 | 0 | 0 | 5/30 |
-| Geliştirme (60) | Yüksek risk | 9/30 | 16 | 3 | 2 | 0/30 |
-| Geliştirme (30) | Dikkat | 8/15 | 6 | 1 | 0 | 3/15 |
+| Geliştirme (60) | Dikkat | 24/30 | 6 | 0 | 0 | 4/30 |
+| Geliştirme (60) | Yüksek risk | 8/30 | 15 | 3 | 4 | 0/30 |
+| Geliştirme (30) | Dikkat | 8/15 | 6 | 1 | 0 | 2/15 |
 | Geliştirme (30) | Yüksek risk | 4/15 | 5 | 4 | 2 | 0/15 |
-| 15 kısa senaryo | Dikkat | 2/8 | 5 | 0 | 1 | 2/7 |
-| 15 kısa senaryo | Yüksek risk | 0/8 | 4 | 0 | 4 | 0/7 |
+| 15 kısa senaryo | Dikkat | 3/8 | 5 | 0 | 0 | 1/7 |
+| 15 kısa senaryo | Yüksek risk | 1/8 | 3 | 0 | 4 | 0/7 |
 
-Aynı ölçümde eski kurallar talepten önce 20/53 "Dikkat" ve 3/53 "Yüksek risk" verdi; normal görüşmelerde 9/52 uyarı çıktı. Yeni kurallarda bu sayılar 35/53, 13/53 ve 10/52'dir.
+| Sürüm | Talepten önce "Dikkat" | Talepten önce "Yüksek risk" | Normalde "Dikkat" |
+|---|---|---|---|
+| v1 | 20/53 | 3/53 | 9/52 |
+| v2 (1.0.0) | 35/53 | 13/53 | 10/52 |
+| v3 (1.1.0) | 35/53 | 13/53 | 7/52 |
 
-**Nasıl okunmalı?** Kurallar 90 geliştirme senaryosuna bakılarak yazıldı. 15 kısa senaryonun metinlerine yeni kurallar yazılırken bakılmadı, ama eski sürümün bu sette neyi kaçırdığı biliniyordu. Bu yüzden hiçbiri bağımsız sonuç sayılmaz. Ölçüm yazılı metinle yapıldı; gerçek seste yazıya çevirme hatası sonucu düşürebilir.
+Kalan 7 uyarının hepsi aile ya da arkadaş arasında gerçekten para, kod veya gizlilik istenen görüşmelerdir.
 
-### Kuralların son hâli (v2)
+**Nasıl okunmalı?** Bu 105 senaryonun tamamı artık geliştirme verisidir; v3 yazılırken 15 kısa senaryonun metinleri de görüldü. Ölçüm yazılı metinle yapıldı; gerçek seste yazıya çevirme hatası sonucu düşürebilir.
+
+### Kurallar yeni ifadelere genelleşiyor mu?
+
+Hayır, yeterince değil. Kurallar v3 bitirildikten sonra, bilinen kalıplardan kaçınılarak 40 yeni görüşme yazıldı (`scenarios/ek_yapay.csv`) ve kurallar bu sonuca göre değiştirilmedi.
+
+| Kurallar | Dolandırıcılıkta en az "Dikkat" | "Yüksek risk" | Normalde "Dikkat" |
+|---|---|---|---|
+| v2 | 5/20 | 1/20 | 2/20 |
+| v3 | 5/20 | 1/20 | 1/20 |
+
+Geliştirme setindeki 53/53 ile buradaki 5/20 arasındaki fark, kuralların ezberlediği ifadelerin dışında zayıf kaldığını gösterir. Set yapay zekâ tarafından ve bilerek zor yazıldı, bu yüzden gerçek oranın tahmini değil, bir uyarıdır. Anlam katmanı bu açık için eklendi; aynı set onun eşik seçiminde kullanılmaz.
+
+### Uzun ve normal görüşmeler
+
+Tek başına uyarı vermeyen normal senaryolar art arda eklendi. Görüşme boyunca çıkan her "Dikkat", ilgisiz sözlerin birikmesindendir.
+
+| Kısa senaryo sayısı | Yaklaşık süre | "Dikkat" (v3) |
+|---|---|---|
+| 2 | 0,5 dk | %0,5 |
+| 4 | 1 dk | %1,5 |
+| 8 | 2 dk | %1,6 |
+
+Aynı yöntemle 1.0.0 sürümü 8 senaryoda yaklaşık %20 uyarı veriyordu. "Yüksek risk" iki sürümde de çıkmadı.
+
+### Yapay ses skorunun etkisi
+
+1.0.0 sürümünde yapay ses skoru risk hesabına katılıyordu, ama yukarıdaki ölçümler onsuz yapılmıştı. Skor 0,9 kabul edildiğinde (model kendi gerçek kayıtlarımızda çoğunlukla 0,8'in üstünde skor verdi) normal görüşmelerde "Dikkat" 10/52'den 23/52'ye çıkıyordu. 1.1.0'da skor riske katılmıyor.
+
+### Kuralların son hâli (v3)
 
 | Set | Doğru | Yanlış alarm | Kaçırma |
 |---|---|---|---|
 | 60 senaryo | 59/60 | 1/30 | 0/30 |
 | 30 senaryo | 30/30 | 0/15 | 0/15 |
-| 15 kısa senaryo | 13/15 | 0/7 | 2/8 |
+| 15 kısa senaryo | 14/15 | 0/7 | 1/8 |
+| 40 ek yapay senaryo | 22/40 | 1/20 | 17/20 |
 
-Eşik 0,5'tir. Bu tablo için komut: `python -m src.evaluate_rules scenarios/senaryolar.csv scenarios/senaryolar_test.csv scenarios/gorulmemis.csv`
+Eşik 0,5'tir. Bu tablo için komut: `python -m src.evaluate_rules scenarios/senaryolar.csv scenarios/senaryolar_test.csv scenarios/gorulmemis.csv scenarios/ek_yapay.csv`
 
 > Aşağıdaki bölümler v1 kurallarıyla (`kurallar-v1`) ölçüldü ve değiştirilmedi.
 
@@ -130,7 +164,8 @@ python -m src.data_prep       # dengeli eğitim ve test listeleri
 python -m src.embeddings      # wav2vec 2.0 temsilleri
 python -m src.experiments     # A, B, C deneyleri ve model
 python -m src.evaluate_rules  # Türkçe kurallar
-python -m src.early_warning   # erken uyarı
+python -m src.early_warning   # erken uyarı ve uzun görüşme
+python -m src.meaning         # anlam katmanı
 python -m src.turkish_data    # Türkçe gerçek ve yapay sesler
 python -m src.turkish_train   # demodaki akustik model
 python -m src.voice_test      # seslendirilmiş senaryolar
