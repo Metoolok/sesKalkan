@@ -1,4 +1,7 @@
 """Model indirmeden çalışan parçaların testleri."""
+import re
+from html import unescape
+
 import numpy as np
 import pytest
 
@@ -6,7 +9,7 @@ from src.audio_utils import SR
 from src.early_warning import demand_index, first_warning, sentences
 from src.fusion import fuse
 from src.metrics import compute_eer
-from src.report import build_html
+from src.report import build_html, mark_phrases
 from src.semantic import analyze_text
 from src.stream import first_alert, listen, step_ends
 from src.telephone import high_share, simulate_phone
@@ -101,3 +104,11 @@ def test_rapor_metni_kacirir():
 def test_erken_uyari_sirasi():
     parcalar = sentences("Emniyetten arıyorum. Hakkınızda soruşturma var. Parayı hesaba aktarın.")
     assert first_warning(parcalar, 0.35) == 1 < demand_index(parcalar, "Parayı hesaba")
+
+
+def test_isaretleme_metni_bozmaz():
+    metin = "İyi günler, IBAN'a <hemen> 500 TL gönderin. Şifrenizi kimseyle paylaşmayın."
+    html = mark_phrases(metin)
+    assert "<hemen>" not in html and "gönderin</mark>" in html
+    assert "Şifrenizi kimseyle paylaşmayın" in html  # zararsız uyarı işaretlenmez
+    assert unescape(re.sub(r"</?mark[^>]*>", "", html)) == metin
