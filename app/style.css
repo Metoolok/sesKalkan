@@ -1,0 +1,30 @@
+:root{--zemin:#eef2ef;--kart:#fff;--yazi:#14211c;--soluk:#4d5d56;--cizgi:#cfd9d3;--ana:#17573f}
+body,gradio-app,.gradio-container{background:var(--zemin)!important;color:var(--yazi)!important}
+.gradio-container{width:100%!important;max-width:1180px!important;margin:auto!important;padding:28px 20px 48px!important}
+footer{display:none!important}
+.sk{font-size:18px;line-height:1.5;color:var(--yazi)}
+.sk *{color:inherit}
+.sk h1{font-size:38px;line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:750}
+.sk h2{font-size:21px;margin:0 0 10px;font-weight:700}
+.sk p{margin:0}
+.sk ul,.sk ol{margin:0;padding-left:24px}
+.sk ul{list-style:disc}.sk ol{list-style:decimal}
+.sk li{margin:7px 0;padding-left:4px}
+.ust{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;padding-bottom:18px}
+.ust p{max-width:560px;color:var(--soluk)}
+.durum{border-radius:16px;padding:26px 30px;color:#fff}
+.durum .ad{display:block;font-size:40px;line-height:1.12;font-weight:750;letter-spacing:-.02em}
+.durum .alt{display:block;font-size:19px;margin-top:8px}
+.bolum{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:22px 26px;margin-top:14px}
+.ikili{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.ikili .bolum{margin-top:0}
+.metin{font-size:19px;line-height:1.7}
+.metin mark{background:#ffe2a8;color:#14211c;padding:2px 4px;border-radius:4px}
+.ipucu{color:var(--soluk)!important;font-size:16px;margin-top:10px!important}
+.sk svg{display:block;width:100%;height:auto}
+.seviye{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;align-items:baseline}
+.seviye b{color:#fff;border-radius:8px;padding:5px 12px;text-align:center;font-size:16px}
+#sol .block{border-radius:16px!important}
+#baslat{font-size:20px!important;min-height:58px;border-radius:14px!important}
+#baslat:focus-visible{outline:3px solid #14211c!important;outline-offset:3px}
+@media(max-width:640px){.gradio-container{padding:10px 4px 32px!important}.gradio-container main{padding:8px!important}.bolum{padding:18px 18px}.durum{padding:22px}.sk svg text{font-size:21px}.durum .ad{font-size:31px}.sk h1{font-size:31px}.seviye{grid-template-columns:1fr}.seviye b{justify-self:start}}

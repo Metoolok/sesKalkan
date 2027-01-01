@@ -10,7 +10,7 @@ import gradio as gr
 from src.acoustic import fake_probability
 from src.audio_utils import SR, load_audio
 from src.fusion import T_DIKKAT, T_YUKSEK
-from src.report import ADVICE, COLORS, clock, save_report
+from src.report import ADVICE, COLORS, clock, mark_phrases, save_report
 from src.semantic import transcribe
 from src.stream import first_alert, listen
 from src.telephone import simulate_phone
@@ -20,25 +20,30 @@ LABELS = {"1_gercek_normal": "Gerçek ses, normal", "2_gercek_dolandiricilik": "
           "3_yapay_normal": "Yapay ses, normal", "4_yapay_dolandiricilik": "Yapay ses, dolandırıcılık"}
 TITLES = {"Güvenli": "Belirgin bir risk yok", "Dikkat": "Dikkat: şüpheli işaretler var",
           "Yüksek risk": "Yüksek risk: telefonu kapat"}
-CSS = """
-.gradio-container{width:100%!important;max-width:1100px!important;margin:auto}
-.sk{font-size:18px;line-height:1.5}
-.sk-durum{color:#fff;border-radius:12px;padding:22px 26px}
-.sk-durum b{display:block;color:#fff!important;font-size:30px;line-height:1.2;margin-bottom:6px}
-.sk-durum span{color:#fff;font-size:18px}
-.sk h3{font-size:20px;margin:22px 0 8px}
-.sk ul{margin:0;padding-left:22px}
-.sk li{margin:6px 0}
-.sk svg{width:100%;height:auto}
-"""
-EMPTY = ("<div class='sk'><h3>Nasıl kullanılır?</h3><ul><li>Kaydı yükle ya da mikrofonla kaydet.</li>"
-         "<li>Analizi başlat. Risk, görüşme ilerledikçe güncellenir.</li>"
-         "<li>Uyarı çıkarsa nedenini ve ne yapman gerektiğini burada görürsün.</li></ul></div>")
+CSS = (Path(__file__).parent / "style.css").read_text(encoding="utf-8")
+FONTS = ["Segoe UI", "system-ui", "sans-serif"]  # internetten yazı tipi indirilmez
+THEME = gr.themes.Base(font=FONTS, primary_hue="green").set(
+    button_primary_background_fill="#17573f", button_primary_background_fill_hover="#0f4230",
+    button_primary_text_color="#ffffff", block_background_fill="#ffffff", block_border_color="#cfd9d3",
+    block_label_text_color="#14211c", body_text_color="#14211c")
+LIGHT = "() => document.body.classList.remove('dark')"  # uyarı renkleri tek, yüksek karşıtlıklı temada
+
+HEADER = """<div class='sk ust'><h1>SesKalkan</h1>
+<p>Telefon görüşmesindeki dolandırıcılık işaretlerini bulur, nedenini söyler.
+Ses bu bilgisayarda işlenir, dışarı gönderilmez.</p></div>"""
+EMPTY = f"""<div class='sk'><div class='bolum' style='margin-top:0'><h2>Görüşme kaydını ekle, gerisini SesKalkan dinlesin</h2>
+<ol><li>Kaydı yükle ya da mikrofonla kaydet.</li><li><b>Analizi başlat</b> düğmesine bas.</li>
+<li>Uyarıyı, nedenini ve ne yapman gerektiğini burada oku.</li></ol></div>
+<div class='bolum'><h2>Uyarılar ne demek?</h2><div class='seviye'>
+<b style='background:{COLORS["Güvenli"]}'>Güvenli</b><span>Belirgin bir işaret yok. Yine de garanti değildir.</span>
+<b style='background:{COLORS["Dikkat"]}'>Dikkat</b><span>Şüpheli işaretler var. Kod, şifre ve para paylaşmadan önce dur.</span>
+<b style='background:{COLORS["Yüksek risk"]}'>Yüksek risk</b><span>Dolandırıcılık kalıbına çok benziyor. Telefonu kapat.</span>
+</div></div></div>"""
 
 
 def chart(steps: list[dict], total: float) -> str:
-    width, height, left, top = 640, 210, 76, 16
-    x = lambda s: left + s / total * (width - left - 16)
+    width, height, left, top = 640, 210, 96, 16
+    x = lambda s: left + s / total * (width - left - 34)
     y = lambda r: top + (1 - r) * (height - top - 34)
     points = [(0, 0.0)] + [(s["second"], s["risk"]) for s in steps]
     line = " ".join(f"{x(s):.1f},{y(r):.1f}" for s, r in points)
@@ -61,12 +66,15 @@ def panel(steps: list[dict], total: float, finished: bool) -> str:
     status = "Analiz tamamlandı" if finished else f"Dinleniyor: {clock(last['second'])} / {clock(total)}"
     when = f" İlk uyarı {clock(alert['second'])} anında geldi." if alert else ""
     bullets = lambda lines: "".join(f"<li>{escape(t)}</li>" for t in lines)
-    normal = f"<h3>Riski azaltan işaretler</h3><ul>{bullets(last['normal'])}</ul>" if last["normal"] else ""
-    return (f"<div class='sk'><div class='sk-durum' role='status' style='background:{COLORS[last['level']]}'>"
-            f"<b>{TITLES[last['level']]}</b><span>{status}.{when}</span></div>"
-            f"<h3>Şimdi ne yapmalısın?</h3><ul>{bullets(ADVICE[last['level']])}</ul>"
-            f"<h3>Neden?</h3><ul>{bullets(last['reasons'])}</ul>{normal}"
-            f"<h3>Görüşme boyunca risk</h3>{chart(steps, total)}</div>")
+    normal = (f"<h2 style='margin-top:18px'>Riski azaltan işaretler</h2><ul>{bullets(last['normal'])}</ul>"
+              if last["normal"] else "")
+    hint = "<p class='ipucu'>İşaretli yerler uyarıya yol açan ifadelerdir.</p>" if last["rules"] else ""
+    return f"""<div class='sk'><div class='durum' role='status' style='background:{COLORS[last['level']]}'>
+<span class='ad'>{TITLES[last['level']]}</span><span class='alt'>{status}.{when}</span></div>
+<div class='ikili'><div class='bolum'><h2>Şimdi ne yapmalısın?</h2><ul>{bullets(ADVICE[last['level']])}</ul></div>
+<div class='bolum'><h2>Neden?</h2><ul>{bullets(last['reasons'])}</ul>{normal}</div></div>
+<div class='bolum'><h2>Görüşme boyunca risk</h2>{chart(steps, total)}</div>
+<div class='bolum'><h2>Konuşma metni</h2><p class='metin'>{mark_phrases(last['text']) or 'Konuşma algılanmadı.'}</p>{hint}</div></div>"""
 
 
 def analyze(path: str, phone: bool):
@@ -79,9 +87,9 @@ def analyze(path: str, phone: bool):
     steps = []
     for step in listen(audio, transcribe, fake_probability):
         steps.append(step)
-        yield panel(steps, total, False), step["text"], round(step["p_fraud"], 2), round(step["p_fake"], 2), gr.File(visible=False)
+        yield panel(steps, total, False), round(step["p_fraud"], 2), round(step["p_fake"], 2), gr.File(visible=False)
     last = steps[-1]
-    yield (panel(steps, total, True), last["text"], round(last["p_fraud"], 2), round(last["p_fake"], 2),
+    yield (panel(steps, total, True), round(last["p_fraud"], 2), round(last["p_fake"], 2),
            gr.File(save_report(steps), visible=True))
 
 
@@ -92,27 +100,26 @@ def set_button(path: str):
 
 
 with gr.Blocks(title="SesKalkan") as demo:
-    gr.Markdown("# SesKalkan\nTelefon görüşmesindeki dolandırıcılık işaretlerini bulur ve nedenini açıklar. "
-                "Ses bu bilgisayarda işlenir, dışarı gönderilmez.")
+    gr.HTML(HEADER, padding=False)
     with gr.Row():
-        with gr.Column(scale=2):
+        with gr.Column(scale=4, min_width=320, elem_id="sol"):
             audio_in = gr.Audio(sources=["upload", "microphone"], type="filepath", label="Görüşme kaydı",
                                 buttons=["download"])
-            phone_in = gr.Checkbox(label="Telefon hattı kalitesini uygula (test için)")
-            button = gr.Button("Önce ses yükle ya da kaydı durdur", variant="primary", size="lg", interactive=False)
+            button = gr.Button("Önce ses yükle ya da kaydı durdur", variant="primary", size="lg",
+                               interactive=False, elem_id="baslat")
+            report_out = gr.File(label="Raporu indir", interactive=False, visible=False)
             if SAMPLES:
                 gr.Examples([[str(p)] for p in SAMPLES], inputs=audio_in, label="Örnek sesler",
                             example_labels=[LABELS.get(p.stem, p.stem) for p in SAMPLES])
-            report_out = gr.File(label="Raporu indir", interactive=False, visible=False)
-            with gr.Accordion("Ayrıntılar", open=False):
-                fraud_out = gr.Number(label="Dolandırıcılık olasılığı")
-                fake_out = gr.Number(label="Yapay ses olasılığı (deneysel)")
-        with gr.Column(scale=3):
-            panel_out = gr.HTML(EMPTY)
-            text_out = gr.Textbox(label="Konuşma metni", lines=5)
+            with gr.Accordion("Gelişmiş", open=False):
+                phone_in = gr.Checkbox(label="Telefon hattı kalitesini uygula (test için)")
+                fraud_out = gr.Number(label="Dolandırıcılık olasılığı", interactive=False)
+                fake_out = gr.Number(label="Yapay ses olasılığı (deneysel)", interactive=False)
+        with gr.Column(scale=7, min_width=320):
+            panel_out = gr.HTML(EMPTY, padding=False)
     audio_in.change(set_button, audio_in, button)
-    button.click(analyze, [audio_in, phone_in], [panel_out, text_out, fraud_out, fake_out, report_out])
+    button.click(analyze, [audio_in, phone_in], [panel_out, fraud_out, fake_out, report_out])
 
 
 if __name__ == "__main__":
-    demo.launch(css=CSS, inbrowser=not os.getenv("GRADIO_SERVER_NAME"))
+    demo.launch(css=CSS, theme=THEME, js=LIGHT, inbrowser=not os.getenv("GRADIO_SERVER_NAME"))
