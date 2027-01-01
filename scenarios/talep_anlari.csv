@@ -1,0 +1,54 @@
+set,id,talep_ifadesi
+senaryolar,1,birikiminizi savcılığın
+senaryolar,2,Hesabınızdaki tutarı
+senaryolar,3,Şimdi telefonunuza gelen
+senaryolar,4,ekip yönlendiriyoruz
+senaryolar,5,Mevcut bakiyenizi
+senaryolar,6,BTK sisteminden
+senaryolar,7,İptal onayını verebilmem
+senaryolar,8,Hesabınızı acilen
+senaryolar,9,İade hesabınızı aktif
+senaryolar,10,Dosya masrafı
+senaryolar,11,son dört hanesini
+senaryolar,12,vadesiz hesabınızdaki
+senaryolar,13,hemen yirmi beş bin lira
+senaryolar,14,otuz bin lira kapora
+senaryolar,15,Çekici ve hasar
+senaryolar,16,kırk bin lira istiyor
+senaryolar,17,Kimseye söyleme rezil
+senaryolar,18,Gümrük çıkış belgesini
+senaryolar,19,Yeni dağıtım ücreti
+senaryolar,20,İptal işlemini sistemden
+senaryolar,21,Komşunuza teslim
+senaryolar,22,Cihazı hemen
+senaryolar,23,İadeyi hemen
+senaryolar,24,Kart numaranızı
+senaryolar,25,Voucher
+senaryolar,26,Saat dörde kadar
+senaryolar,27,Haciz ekibini
+senaryolar,28,İtiraz kaydınızı
+senaryolar,29,İndirimli paketi
+senaryolar,30,Kopyalamayı engellemek
+senaryolar_test,1,birikiminizi savcılığın
+senaryolar_test,2,güvenli hesaba 15 bin
+senaryolar_test,3,İşlemi iptal etmek
+senaryolar_test,4,sadece şifrenizi
+senaryolar_test,5,Hemen 5 bin lira
+senaryolar_test,6,10 bin lira istiyorlar
+senaryolar_test,7,Teslim edebilmemiz
+senaryolar_test,8,sadece 250 lira
+senaryolar_test,9,teminat olarak
+senaryolar_test,10,telefonunuza gelen onay kodunu
+senaryolar_test,21,7 bin 500 lira teminat
+senaryolar_test,22,6 haneli kodu bana
+senaryolar_test,23,6 bin lira istiyor
+senaryolar_test,24,Teslim edebilmemiz
+senaryolar_test,25,180 lira işlem
+gorulmemis,1,güvenli hesaba aktarın
+gorulmemis,2,SMS ile gelen kodu
+gorulmemis,3,89 TL
+gorulmemis,4,kart bilgilerinizi
+gorulmemis,5,15 bin TL gönder
+gorulmemis,6,emanet hesabına yatırın
+gorulmemis,7,programı kurun
+gorulmemis,8,8 bin TL gönderir
