@@ -4,7 +4,11 @@
 
 [![tests](https://github.com/Metoolok/sesKalkan/actions/workflows/tests.yml/badge.svg)](https://github.com/Metoolok/sesKalkan/actions/workflows/tests.yml)
 
-[![Örnek görüşmede riskin yükselişi](docs/tanitim.gif)](docs/tanitim.mp4)
+
+
+https://github.com/user-attachments/assets/91ebe380-bd7c-458e-97b2-f3db6b7ea81c
+
+
 
 *Yazılı bir senaryodan canlandırma. Risk değerleri projenin kendi kurallarıyla hesaplandı. [Videonun tamamı](docs/tanitim.mp4)*
 
