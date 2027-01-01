@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## Sıradaki sürüm
+
+- Tanıtım videosuna yeni arayüz eklendi, video README içinde oynuyor
+- Arayüz baştan tasarlandı: tek bakışta okunan uyarı, telefon ekranına uyum, koyu temalı bilgisayarda da aynı yüksek karşıtlık.
+- Konuşma metninde ve raporda uyarıya yol açan ifadeler işaretleniyor.
+- Yazı tipleri artık internetten indirilmiyor.
+
 ## 1.0.0 (1 Ocak 2027)
 
 - Görüşme 10 saniyelik adımlarla işleniyor; risk ve ilk uyarı anı zaman çizgisinde görünüyor.
