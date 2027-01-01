@@ -4,6 +4,7 @@ from datetime import datetime
 from html import escape
 from pathlib import Path
 
+from src.semantic import find_phrases
 from src.stream import first_alert
 
 COLORS = {"Güvenli": "#1a7f4b", "Dikkat": "#9a6700", "Yüksek risk": "#c0262d"}
@@ -28,6 +29,15 @@ def items(lines: list[str]) -> str:
     return "".join(f"<li>{escape(x)}</li>" for x in lines)
 
 
+def mark_phrases(text: str) -> str:
+    """Metni HTML'e çevirir, şüpheli ifadeleri gerekçesiyle işaretler."""
+    parts, last = [], 0
+    for start, stop, reason in find_phrases(text):
+        parts += [escape(text[last:start]), f"<mark title='{escape(reason)}'>{escape(text[start:stop])}</mark>"]
+        last = stop
+    return "".join([*parts, escape(text[last:])])
+
+
 def build_html(steps: list[dict]) -> str:
     last, alert = steps[-1], first_alert(steps)
     rows = "".join(f"<tr><td>{clock(s['second'])}</td><td style='color:{COLORS[s['level']]}'><b>{s['level']}</b></td>"
@@ -38,14 +48,14 @@ def build_html(steps: list[dict]) -> str:
 <style>body{{font:17px/1.55 system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#17202a}}
 h1{{font-size:24px}}h2{{font-size:19px;margin-top:28px}}.seviye{{color:#fff;background:{COLORS[last['level']]};
 padding:18px 22px;border-radius:10px;font-size:26px;font-weight:700}}table{{border-collapse:collapse;width:100%}}
-td,th{{text-align:left;padding:8px;border-bottom:1px solid #d5dbe1;vertical-align:top}}small{{color:#55606b}}</style>
+td,th{{text-align:left;padding:8px;border-bottom:1px solid #d5dbe1;vertical-align:top}}small{{color:#55606b}}mark{{background:#ffe2a8;padding:1px 3px;border-radius:3px}}</style>
 <h1>SesKalkan görüşme raporu</h1><p class="seviye">{last['level']} · risk {last['risk']:.2f}</p>
 <p>{first}. Kayıt süresi {clock(last['second'])}. Rapor: {datetime.now():%d.%m.%Y %H:%M}</p>
 <h2>Gerekçe</h2><ul>{items(last['reasons'])}</ul>{normal}
 <h2>Şimdi ne yapmalı?</h2><ul>{items(ADVICE[last['level']])}</ul>
 <h2>Riskin zaman içindeki değişimi</h2>
 <table><tr><th>Süre</th><th>Seviye</th><th>Risk</th><th>Bulunan işaretler</th></tr>{rows}</table>
-<h2>Konuşma metni</h2><p>{escape(last['text']) or 'Konuşma algılanmadı.'}</p>
+<h2>Konuşma metni</h2><p>{mark_phrases(last['text']) or 'Konuşma algılanmadı.'}</p>
 <p><small>Metin yazılımla çıkarılmıştır ve hata içerebilir. Sonuç kesin hüküm değil, uyarıdır.
 Yapay ses olasılığı (deneysel): {last['p_fake']:.2f}</small></p></html>"""
 

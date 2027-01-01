@@ -89,6 +89,23 @@ def analyze_text(text: str) -> dict:
     return {"p_fraud": p_fraud, "rules": names, "reasons": reasons, "normal": normal}
 
 
+def find_phrases(text: str) -> list[tuple[int, int, str]]:
+    """Kalıpların metindeki yerini (başlangıç, bitiş, gerekçe) olarak verir; ekranda işaretlemek için."""
+    full = tr_lower(text)
+    safe = [m.span() for m in re.finditer(SAFE, full)]
+    found = [(*m.span(), reason) for _, _, reason, pattern in RULES for m in re.finditer(pattern, full)]
+    spans, end = [], 0
+    for start, stop, reason in sorted(found, key=lambda f: (f[0], -f[1])):
+        if start >= end and not any(start < b and stop > a for a, b in safe):
+            while stop < len(text) and text[stop].isalnum():  # kelimenin ekini de al
+                stop += 1
+            while start > end and text[start - 1].isalnum():
+                start -= 1
+            spans.append((start, stop, reason))
+            end = stop
+    return spans
+
+
 def transcribe(audio: np.ndarray) -> str:
     global _asr
     if _asr is None:
