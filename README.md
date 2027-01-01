@@ -4,7 +4,11 @@
 
 [![tests](https://github.com/Metoolok/sesKalkan/actions/workflows/tests.yml/badge.svg)](https://github.com/Metoolok/sesKalkan/actions/workflows/tests.yml)
 
-[![SesKalkan canlı dinleme](docs/tanitim.gif)](docs/tanitim.mp4)
+
+
+https://github.com/user-attachments/assets/f82b5598-28b9-4031-8a8c-8124a1e6c5ed
+
+
 
 *Yazılı bir senaryodan canlandırma; konuşma metni hazır verildi. Risk değerleri projenin kendi kurallarıyla hesaplandı. [Videonun tamamı](docs/tanitim.mp4)*
 
