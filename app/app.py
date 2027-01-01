@@ -1,20 +1,33 @@
 """app.py: SesKalkan web arayüzü. Çalıştırma: python -m app.app"""
+import atexit
 import os
+import shutil
+import tempfile
 from html import escape
 from pathlib import Path
 
+# Gradio gelen sesleri geçici klasöre yazar. Klasör her açılışta ve kapanışta silinir, ses diskte kalmaz.
+TEMP = Path(tempfile.gettempdir()) / "seskalkan"
+shutil.rmtree(TEMP, ignore_errors=True)
+TEMP.mkdir(parents=True, exist_ok=True)
+atexit.register(shutil.rmtree, TEMP, ignore_errors=True)
+os.environ["GRADIO_TEMP_DIR"] = str(TEMP)
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")  # kullanım istatistiği gönderme
 
 import gradio as gr
+import numpy as np
+from scipy.signal import resample_poly
 
 from src.acoustic import fake_probability
-from src.audio_utils import SR, load_audio
+from src.audio_utils import MIN_SECONDS, SR, load_audio
 from src.fusion import T_DIKKAT, T_YUKSEK
+from src.meaning import load_detector
 from src.report import ADVICE, COLORS, clock, mark_phrases, save_report
 from src.semantic import transcribe
-from src.stream import first_alert, listen
+from src.stream import STEP_SECONDS, Listener, first_alert, listen
 from src.telephone import simulate_phone
 
+DETECT = load_detector()  # anlam katmanı; ayarlanmadıysa None, o zaman yalnızca kurallar çalışır
 SAMPLES = sorted(Path("data/demo").glob("*.wav"))
 LABELS = {"1_gercek_normal": "Gerçek ses, normal", "2_gercek_dolandiricilik": "Gerçek ses, dolandırıcılık",
           "3_yapay_normal": "Yapay ses, normal", "4_yapay_dolandiricilik": "Yapay ses, dolandırıcılık"}
@@ -31,6 +44,9 @@ LIGHT = "() => document.body.classList.remove('dark')"  # uyarı renkleri tek, y
 HEADER = """<div class='sk ust'><h1>SesKalkan</h1>
 <p>Telefon görüşmesindeki dolandırıcılık işaretlerini bulur, nedenini söyler.
 Ses bu bilgisayarda işlenir, dışarı gönderilmez.</p></div>"""
+LIVE_NOTE = """<div class='sk'><p class='ipucu'>Telefonu hoparlöre al, bilgisayarın yanına koy ve kaydı başlat.
+Risk her 10 saniyede güncellenir. Görüşmedeki diğer kişinin sesi de işlenir; denemeyi onun haberi varken yap.</p></div>"""
+LIVE_EMPTY = """<div class='sk'><div class='bolum' style='margin-top:0'><h2>{}</h2><p>{}</p></div></div>"""
 EMPTY = f"""<div class='sk'><div class='bolum' style='margin-top:0'><h2>Görüşme kaydını ekle, gerisini SesKalkan dinlesin</h2>
 <ol><li>Kaydı yükle ya da mikrofonla kaydet.</li><li><b>Analizi başlat</b> düğmesine bas.</li>
 <li>Uyarıyı, nedenini ve ne yapman gerektiğini burada oku.</li></ol></div>
@@ -61,9 +77,10 @@ def chart(steps: list[dict], total: float) -> str:
             f"<polyline points='{line}' fill='none' stroke='currentColor' stroke-width='3'/>{dots}{ticks}</svg>")
 
 
-def panel(steps: list[dict], total: float, finished: bool) -> str:
+def panel(steps: list[dict], total: float, finished: bool, live: bool = False) -> str:
     last, alert = steps[-1], first_alert(steps)
-    status = "Analiz tamamlandı" if finished else f"Dinleniyor: {clock(last['second'])} / {clock(total)}"
+    status = "Analiz tamamlandı" if finished else f"Dinleniyor: {clock(last['second'])}"
+    status += "" if finished or live else f" / {clock(total)}"
     when = f" İlk uyarı {clock(alert['second'])} anında geldi." if alert else ""
     bullets = lambda lines: "".join(f"<li>{escape(t)}</li>" for t in lines)
     normal = (f"<h2 style='margin-top:18px'>Riski azaltan işaretler</h2><ul>{bullets(last['normal'])}</ul>"
@@ -74,7 +91,7 @@ def panel(steps: list[dict], total: float, finished: bool) -> str:
 <div class='ikili'><div class='bolum'><h2>Şimdi ne yapmalısın?</h2><ul>{bullets(ADVICE[last['level']])}</ul></div>
 <div class='bolum'><h2>Neden?</h2><ul>{bullets(last['reasons'])}</ul>{normal}</div></div>
 <div class='bolum'><h2>Görüşme boyunca risk</h2>{chart(steps, total)}</div>
-<div class='bolum'><h2>Konuşma metni</h2><p class='metin'>{mark_phrases(last['text']) or 'Konuşma algılanmadı.'}</p>{hint}</div></div>"""
+<div class='bolum'><h2>Konuşma metni</h2><p class='metin'>{mark_phrases(last['text'], last['phrases']) or 'Konuşma algılanmadı.'}</p>{hint}</div></div>"""
 
 
 def analyze(path: str, phone: bool):
@@ -85,12 +102,59 @@ def analyze(path: str, phone: bool):
         audio = simulate_phone(audio)
     total = len(audio) / SR
     steps = []
-    for step in listen(audio, transcribe, fake_probability):
+    for step in listen(audio, transcribe, fake_probability, DETECT):
         steps.append(step)
-        yield panel(steps, total, False), round(step["p_fraud"], 2), round(step["p_fake"], 2), gr.File(visible=False)
+        yield panel(steps, total, False), round(step["risk"], 2), round(step["p_fake"], 2), gr.File(visible=False)
     last = steps[-1]
-    yield (panel(steps, total, True), round(last["p_fraud"], 2), round(last["p_fake"], 2),
+    yield (panel(steps, total, True), round(last["risk"], 2), round(last["p_fake"], 2),
            gr.File(save_report(steps), visible=True))
+
+
+def warm_up():
+    """Canlı dinlemeden önce modelleri yükler; ilk 10 saniye model beklemesin."""
+    yield LIVE_EMPTY.format("Modeller hazırlanıyor", "İlk açılışta model iner, birkaç dakika sürebilir.")
+    noise = np.random.default_rng(0).normal(0, 0.01, SR).astype(np.float32)
+    transcribe(noise), fake_probability(noise)
+    yield LIVE_EMPTY.format("Hazır", "Mikrofon kaydını başlat. İlk sonuç 10 saniye sonra gelir.")
+
+
+def to_mono(rate: int, chunks: list[np.ndarray]) -> np.ndarray:
+    """Tarayıcıdan gelen parçaları birleştirir, 16 kHz tek kanala çevirir."""
+    audio = np.concatenate([c.mean(axis=1) if c.ndim > 1 else c for c in chunks]).astype(np.float32) / 32768
+    return resample_poly(audio, SR, rate).astype(np.float32)
+
+
+def new_call() -> dict:
+    return {"listener": Listener(transcribe, fake_probability, DETECT), "rate": SR, "chunks": [], "steps": []}
+
+
+def hear_live(chunk, call: dict | None):
+    """Mikrofondan gelen küçük parçaları biriktirir, her 10 saniyede bir riski yeniler."""
+    call = call or new_call()
+    if chunk is None:
+        return call, gr.skip()
+    call["rate"] = chunk[0]
+    call["chunks"].append(chunk[1])
+    if sum(len(c) for c in call["chunks"]) < STEP_SECONDS * call["rate"]:
+        return call, gr.skip()
+    return call, live_step(call, False)
+
+
+def live_step(call: dict, finished: bool) -> str:
+    call["steps"].append(call["listener"].hear(to_mono(call["rate"], call["chunks"])))
+    call["chunks"] = []
+    return panel(call["steps"], call["steps"][-1]["second"], finished, live=True)
+
+
+def stop_live(call: dict | None):
+    """Kayıt durunca kalan sesi işler ve raporu hazırlar."""
+    if not call or not (call["steps"] or call["chunks"]):
+        return None, LIVE_EMPTY.format("Ses gelmedi", "Mikrofon iznini kontrol edip yeniden dene."), gr.File(visible=False)
+    if sum(len(c) for c in call["chunks"]) >= MIN_SECONDS * call["rate"] or not call["steps"]:
+        html = live_step(call, True)
+    else:
+        html = panel(call["steps"], call["steps"][-1]["second"], True, live=True)
+    return None, html, gr.File(save_report(call["steps"]), visible=True)
 
 
 def set_button(path: str):
@@ -99,26 +163,40 @@ def set_button(path: str):
     return gr.Button("Önce ses yükle ya da kaydı durdur", interactive=False)
 
 
-with gr.Blocks(title="SesKalkan") as demo:
+with gr.Blocks(title="SesKalkan", delete_cache=(60, 1800)) as demo:
     gr.HTML(HEADER, padding=False)
-    with gr.Row():
-        with gr.Column(scale=4, min_width=320, elem_id="sol"):
-            audio_in = gr.Audio(sources=["upload", "microphone"], type="filepath", label="Görüşme kaydı",
-                                buttons=["download"])
-            button = gr.Button("Önce ses yükle ya da kaydı durdur", variant="primary", size="lg",
-                               interactive=False, elem_id="baslat")
-            report_out = gr.File(label="Raporu indir", interactive=False, visible=False)
-            if SAMPLES:
-                gr.Examples([[str(p)] for p in SAMPLES], inputs=audio_in, label="Örnek sesler",
-                            example_labels=[LABELS.get(p.stem, p.stem) for p in SAMPLES])
-            with gr.Accordion("Gelişmiş", open=False):
-                phone_in = gr.Checkbox(label="Telefon hattı kalitesini uygula (test için)")
-                fraud_out = gr.Number(label="Dolandırıcılık olasılığı", interactive=False)
-                fake_out = gr.Number(label="Yapay ses olasılığı (deneysel)", interactive=False)
-        with gr.Column(scale=7, min_width=320):
-            panel_out = gr.HTML(EMPTY, padding=False)
+    with gr.Tab("Kayıttan analiz"):
+        with gr.Row():
+            with gr.Column(scale=4, min_width=320, elem_classes="sol"):
+                audio_in = gr.Audio(sources=["upload", "microphone"], type="filepath", label="Görüşme kaydı",
+                                    buttons=["download"])
+                button = gr.Button("Önce ses yükle ya da kaydı durdur", variant="primary", size="lg",
+                                   interactive=False, elem_id="baslat")
+                report_out = gr.File(label="Raporu indir", interactive=False, visible=False)
+                if SAMPLES:
+                    gr.Examples([[str(p)] for p in SAMPLES], inputs=audio_in, label="Örnek sesler",
+                                example_labels=[LABELS.get(p.stem, p.stem) for p in SAMPLES])
+                with gr.Accordion("Gelişmiş", open=False):
+                    phone_in = gr.Checkbox(label="Telefon hattı kalitesini uygula (test için)")
+                    fraud_out = gr.Number(label="Dolandırıcılık riski", interactive=False)
+                    fake_out = gr.Number(label="Yapay ses olasılığı (deneysel, riske katılmaz)", interactive=False)
+                    gr.Markdown(f"Anlam katmanı: {'açık' if DETECT else 'kapalı'}")
+            with gr.Column(scale=7, min_width=320):
+                panel_out = gr.HTML(EMPTY, padding=False)
+    with gr.Tab("Canlı dinleme") as live_tab:
+        with gr.Row():
+            with gr.Column(scale=4, min_width=320, elem_classes="sol"):
+                live_in = gr.Audio(sources=["microphone"], type="numpy", streaming=True, label="Mikrofon")
+                gr.HTML(LIVE_NOTE, padding=False)
+                live_report = gr.File(label="Raporu indir", interactive=False, visible=False)
+            with gr.Column(scale=7, min_width=320):
+                live_out = gr.HTML(LIVE_EMPTY.format("Canlı dinleme", ""), padding=False)
+    call = gr.State()
     audio_in.change(set_button, audio_in, button)
     button.click(analyze, [audio_in, phone_in], [panel_out, fraud_out, fake_out, report_out])
+    live_tab.select(warm_up, None, live_out)
+    live_in.stream(hear_live, [live_in, call], [call, live_out], stream_every=1, time_limit=None, show_progress="hidden")
+    live_in.stop_recording(stop_live, call, [call, live_out, live_report])
 
 
 if __name__ == "__main__":

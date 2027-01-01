@@ -24,7 +24,9 @@ footer{display:none!important}
 .sk svg{display:block;width:100%;height:auto}
 .seviye{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;align-items:baseline}
 .seviye b{color:#fff;border-radius:8px;padding:5px 12px;text-align:center;font-size:16px}
-#sol .block{border-radius:16px!important}
+.sol .block{border-radius:16px!important}
+button[role=tab]{font-size:18px!important;color:var(--soluk)!important}
+button[role=tab][aria-selected=true]{color:var(--ana)!important;font-weight:700}
 #baslat{font-size:20px!important;min-height:58px;border-radius:14px!important}
 #baslat:focus-visible{outline:3px solid #14211c!important;outline-offset:3px}
 @media(max-width:640px){.gradio-container{padding:10px 4px 32px!important}.gradio-container main{padding:8px!important}.bolum{padding:18px 18px}.durum{padding:22px}.sk svg text{font-size:21px}.durum .ad{font-size:31px}.sk h1{font-size:31px}.seviye{grid-template-columns:1fr}.seviye b{justify-self:start}}
