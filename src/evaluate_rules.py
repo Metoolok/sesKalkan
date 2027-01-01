@@ -4,14 +4,14 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.semantic import analyze_text
+from src.semantic import analyze_call
 
 THRESHOLD = 0.5
 
 
 def evaluate(path: str) -> dict:
     df = pd.read_csv(path)
-    results = [analyze_text(t) for t in df["metin"]]
+    results = [analyze_call(t) for t in df["metin"]]
     df["p"] = [round(r["p_fraud"], 2) for r in results]
     df["bulunan"] = [",".join(r["rules"]) for r in results]
     guess = df["p"] >= THRESHOLD

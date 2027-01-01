@@ -1,4 +1,5 @@
 """report.py: analiz sonucunu indirilebilir, tek dosyalık bir HTML raporuna çevirir."""
+import os
 import tempfile
 from datetime import datetime
 from html import escape
@@ -29,10 +30,10 @@ def items(lines: list[str]) -> str:
     return "".join(f"<li>{escape(x)}</li>" for x in lines)
 
 
-def mark_phrases(text: str) -> str:
+def mark_phrases(text: str, phrases: list | None = None) -> str:
     """Metni HTML'e çevirir, şüpheli ifadeleri gerekçesiyle işaretler."""
     parts, last = [], 0
-    for start, stop, reason in find_phrases(text):
+    for start, stop, reason in find_phrases(text) if phrases is None else phrases:
         parts += [escape(text[last:start]), f"<mark title='{escape(reason)}'>{escape(text[start:stop])}</mark>"]
         last = stop
     return "".join([*parts, escape(text[last:])])
@@ -55,12 +56,12 @@ td,th{{text-align:left;padding:8px;border-bottom:1px solid #d5dbe1;vertical-alig
 <h2>Şimdi ne yapmalı?</h2><ul>{items(ADVICE[last['level']])}</ul>
 <h2>Riskin zaman içindeki değişimi</h2>
 <table><tr><th>Süre</th><th>Seviye</th><th>Risk</th><th>Bulunan işaretler</th></tr>{rows}</table>
-<h2>Konuşma metni</h2><p>{mark_phrases(last['text']) or 'Konuşma algılanmadı.'}</p>
+<h2>Konuşma metni</h2><p>{mark_phrases(last['text'], last['phrases']) or 'Konuşma algılanmadı.'}</p>
 <p><small>Metin yazılımla çıkarılmıştır ve hata içerebilir. Sonuç kesin hüküm değil, uyarıdır.
-Yapay ses olasılığı (deneysel): {last['p_fake']:.2f}</small></p></html>"""
+Yapay ses olasılığı (deneysel, riske katılmaz): {last['p_fake']:.2f}</small></p></html>"""
 
 
 def save_report(steps: list[dict]) -> str:
-    path = Path(tempfile.mkdtemp()) / f"seskalkan-rapor-{datetime.now():%Y%m%d-%H%M}.html"
+    path = Path(tempfile.mkdtemp(dir=os.getenv("GRADIO_TEMP_DIR"))) / f"seskalkan-rapor-{datetime.now():%Y%m%d-%H%M}.html"
     path.write_text(build_html(steps), encoding="utf-8")
     return str(path)

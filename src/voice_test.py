@@ -11,7 +11,7 @@ import soundfile as sf
 
 from src.acoustic import fake_probability
 from src.audio_utils import SR, load_audio
-from src.semantic import analyze_text, transcribe, tr_lower
+from src.semantic import analyze_call, transcribe, tr_lower
 from src.telephone import simulate_phone
 
 VOICES = ["tr-TR-AhmetNeural", "tr-TR-EmelNeural"]
@@ -77,8 +77,8 @@ if __name__ == "__main__":
             heard = transcribe(audio)
             rows.append({"set": r.set, "id": r.id, "etiket": r.etiket, "kosul": condition,
                          "WER": word_error_rate(words(truth), words(heard)),
-                         "p_metin": analyze_text(truth)["p_fraud"],
-                         "p_ses": analyze_text(heard)["p_fraud"],
+                         "p_metin": analyze_call(truth)["p_fraud"],
+                         "p_ses": analyze_call(heard)["p_fraud"],
                          "p_sahte": fake_probability(audio), "duyulan": heard})
         print(f"{n}/{len(df)} {r.set} {r.id}", flush=True)
     result = pd.DataFrame(rows).round(3)
