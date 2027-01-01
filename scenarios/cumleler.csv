@@ -1,0 +1,161 @@
+kalip,cumle
+para_talebi,Hesabınızdaki parayı size vereceğim güvenli hesaba aktarın.
+para_talebi,Şu hesaba sekiz bin geçer misin?
+para_talebi,Kalan bakiyenizi koruma hesabına taşımamız gerekiyor.
+para_talebi,Bileziklerinizi ve dolarlarınızı gelen memura emanet edin.
+para_talebi,Evdeki altınları bir poşete koyup kapıdaki arkadaşa verin.
+para_talebi,Dosyanın kapanması için masrafı bugün yatırmanız lazım.
+para_talebi,Birikiminizi çekip bize teslim etmeniz gerekiyor.
+para_talebi,Bir kripto cüzdanı açıp paranızı oraya taşıyın.
+para_talebi,Kapora göndermezseniz ürün başkasına gidecek.
+para_talebi,Sigorta bedelini vereceğim numaraya gönderin.
+para_talebi,En yakın ATM'ye gidin ve size söylediğim hesaba yatırın.
+para_talebi,Kredi çekip tutarı bizim bildirdiğimiz hesaba atın.
+kod_sifre,Ekrana gelen altı rakamı bana sırayla sayar mısınız?
+kod_sifre,Telefonunuza gelen mesajda yazan sayıları benimle paylaşır mısınız?
+kod_sifre,Kartın arkasındaki üç haneyi alabilir miyim?
+kod_sifre,Son kullanma tarihini ve güvenlik numarasını söyleyin.
+kod_sifre,Size gelen doğrulama kodunu okuyun lütfen.
+kod_sifre,Mobil bankacılık şifrenizi tuşlayın.
+kod_sifre,Gelen SMS'i bana okur musunuz?
+kod_sifre,Attığım bağlantıya tıklayıp kart bilgilerinizi doldurun.
+kod_sifre,Kart numaranızı teyit etmem gerekiyor.
+kod_sifre,Az önce düşen mesajdaki rakamları söyleyin ki iptal edeyim.
+kod_sifre,Annenizin kızlık soyadını ve müşteri numaranızı rica edeyim.
+kod_sifre,Onay şifresi geldi mi? Onu bana iletin.
+uzak_erisim,Ekran paylaşımını açın sonra banka uygulamanıza girin.
+uzak_erisim,Telefonunuza göndereceğim programı kurun.
+uzak_erisim,AnyDesk uygulamasını indirip kodu bana verin.
+uzak_erisim,Bilgisayarınıza uzaktan bağlanıp virüsü temizleyeceğim.
+uzak_erisim,Size attığım dosyayı yükleyip izin verin.
+uzak_erisim,Ben size buradan hangi tuşlara basacağınızı söyleyeceğim.
+uzak_erisim,Uygulamaya erişim izni verin gerisini ben yapacağım.
+uzak_erisim,Ekranınızı görebilmem için paylaş tuşuna basın.
+otorite,Ben bankanızın güvenlik biriminden arıyorum.
+otorite,Ankara Emniyet Müdürlüğü'nden arıyoruz.
+otorite,Ben Komiser Ahmet.
+otorite,Cumhuriyet savcısıyım.
+otorite,Kartınızın müşteri hizmetlerinden ulaşıyorum.
+otorite,Vergi dairesinden arıyorum.
+otorite,Operatörünüzün teknik destek ekibindenim.
+otorite,MASAK adına arıyorum.
+otorite,Jandarma karakolundan aranıyorsunuz.
+otorite,İcra dairesinden rahatsız ediyorum.
+sorun,Kartınızdan sizin yapmadığınız bir alışveriş görünüyor.
+sorun,Hesabınızda şüpheli bir hareket var.
+sorun,Kimliğiniz bir suçta kullanılmış.
+sorun,Adınıza üç ayrı hat açılmış.
+sorun,Hesabınıza başka bir şehirden girilmiş.
+sorun,Bilgisayarınıza virüs bulaşmış.
+sorun,Paketiniz gümrükte takılmış.
+sorun,Bilgileriniz çalınmış ve satılıyor.
+aciliyet,Beş dakika içinde yapmazsanız hakkınız yanacak.
+aciliyet,Hemen işlem yapmamız gerekiyor.
+aciliyet,Vaktimiz yok şimdi karar verin.
+aciliyet,Bugün son gün yarın çok geç olacak.
+aciliyet,Acele edin süre doluyor.
+aciliyet,Beklerseniz para gidecek.
+tehdit,İfade vermezseniz tutuklanacaksınız.
+tehdit,Hesaplarınız bloke edilecek.
+tehdit,Maaşınıza haciz gelecek.
+tehdit,Yapmazsanız bütün paranız gidecek.
+tehdit,Hakkınızda dava açılacak.
+tehdit,Sizi suç ortağı olarak yazarız.
+tehdit,Yarın sabah ekipler evinize gelecek.
+tehdit,Ödemezseniz hapse girersiniz.
+gizlilik,Bu konuşmadan eşinize bahsetmeyin.
+gizlilik,Telefonu kapatmayın ve kimseyle konuşmayın.
+gizlilik,Hattan ayrılmayın.
+gizlilik,Banka görevlisi sorarsa tadilat için çektiğinizi söyleyin.
+gizlilik,Babama söyleme üzülür.
+gizlilik,Operasyon gizli aramızda kalsın.
+gizlilik,Yanınızda biri varsa başka odaya geçin.
+gizlilik,Şubeyi aramayın içeriden bilgi sızıyor.
+yakin_acil,Anne ben kaza yaptım.
+yakin_acil,Baba karakoldayım beni buradan çıkar.
+yakin_acil,Yeni numaram bu telefonum suya düştü.
+yakin_acil,Kızınız hastanede acil ameliyata alınacak.
+yakin_acil,Cüzdanımı çaldırdım yurt dışında kaldım.
+yakin_acil,Birine çarptım adam ağır yaralı.
+odul,Çekilişten araba kazandınız.
+odul,Kart aidatınız iade edilecek.
+odul,Size faizsiz kredi tanımlandı.
+odul,Devlet desteği hakkınız çıktı başvurunuzu tamamlayalım.
+odul,Hediye çekiniz hazır onaylamanız yeterli.
+yatirim,Ay sonunda paranızı ikiye katlayacaksınız.
+yatirim,Garanti kazanç var hiç risk yok.
+yatirim,Yatırım danışmanınızım iki bin dolarla başlayın.
+yatirim,Borsada içeriden bilgi alıyoruz kesin kâr.
+yatirim,Herkes kazandı siz de küçük bir tutarla başlayın.
+yatirim,Kripto yatırımınız şimdiden yüzde kırk kazandırdı.
+normal,Bankaya uğradım hemen geliyorum.
+normal,Akşam polisiye film izleyelim mi?
+normal,Hemen bilet alayım.
+normal,Ahmet'in ameliyatı iyi geçti.
+normal,Hastanede yarım saat içinde görürüz onu.
+normal,Uygulamayı indir oradan oynarız.
+normal,Çocuğun hesabına harçlık attım.
+normal,Para çekmiş bile.
+normal,Kazandınız mı maçı?
+normal,Ben sana kod falan vermem.
+normal,Para göndermem polisi arayacağım.
+normal,Bloke olmuş kartım bankaya gidip açtıracağım.
+normal,Emniyet kemerini tak.
+normal,Kirayı yatırdım dekontu attım.
+normal,Yarın bankada işim var öğleden sonra buluşalım.
+normal,Şifremi unuttum yenisini aldım.
+normal,Kodu yazdım çalışıyor.
+normal,Ödevdeki kodu GitHub'a yükledim.
+normal,Hesabı ben öderim bu sefer.
+normal,Altın fiyatları yine yükselmiş.
+normal,Borcumu ödedim rahatladım.
+normal,Yolda kaza vardı trafik sıkıştı.
+normal,Maç yarım saat içinde başlıyor.
+normal,Annemi hastaneye kontrole götürdüm.
+normal,Çekilişe katıldım ama bir şey çıkmadı.
+normal,Marketten para üstü almayı unuttum.
+normal,Toplantı linkini mail attım tıklaman yeterli.
+normal,Ekran paylaşımını aç da sunumu görelim.
+normal,Telefon numaranı söyler misin kaydedeyim.
+normal,Kapı kodunu unuttum zile basacağım.
+normal,Babanı ara seni merak etmiş.
+normal,Kargom gelmiş komşu almış.
+normal,Kargo şubeden alınacakmış yarın uğrarım.
+normal,Dizide adamı tutukladılar çok heyecanlıydı.
+normal,Haberde dolandırıcılardan bahsediyorlardı.
+normal,Savcı rolündeki oyuncu çok iyiydi.
+normal,Komşunun oğlu polis olmuş.
+normal,Vergi dairesine gidip borcu kapattım.
+normal,Banka kredi başvurumu onayladı.
+normal,Maaş yattı mı baktın mı?
+normal,Bu ay elektrik faturası çok geldi.
+normal,Faturayı ödedim merak etme.
+normal,Hafta sonu şubeye uğrayıp kartımı alacağım.
+normal,Acele etme daha vaktimiz var.
+normal,Hemen hazırlanıp çıkıyorum.
+normal,Sürprizi kimseye söylemedim.
+normal,Doktor ilacı hemen bırakma dedi.
+normal,Sınavda süre son on dakika kala bitti.
+normal,Bilgisayarı formatladım programları yeniden kurdum.
+normal,Yeni numaramı kaydettin mi?
+normal,Arabayı servise teslim ettim.
+normal,Kredi kartı ekstrem geldi.
+normal,Kitabı sana yarın teslim ederim.
+normal,Hediyeni beğendin mi?
+normal,Otobüs yarım saat içinde kalkıyor.
+normal,Altı haneli bir telefon numarası olmaz ki.
+normal,Borsayı takip ediyorum ama yatırım yapmadım.
+normal,Yarın sabah evinize geleceğiz çay içeriz.
+normal,İyi günler paketinizi kapıya bıraktım.
+normal,Randevunuz yarın saat onda.
+normal,Siparişiniz yola çıktı.
+normal,İfademi verdim çıktım uzun sürmedi.
+normal,Davayı kazandık avukat aradı.
+normal,Kodu kimseyle paylaşmayın.
+normal,Sizden şifre ya da kart bilgisi istemiyoruz.
+normal,Herhangi bir ücret ödemenize gerek yok.
+normal,Dilediğiniz zaman şubemize gelebilirsiniz.
+normal,Telefonda asla para istemeyiz.
+normal,Şüpheniz varsa kapatıp bizi kendiniz arayın.
+normal,Ailenize danışıp sonra karar verebilirsiniz.
+normal,Kimliğinizle gişeden teslim alabilirsiniz.
