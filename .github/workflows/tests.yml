@@ -10,5 +10,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pytest numpy scipy scikit-learn librosa soundfile
+      - run: pip install pytest numpy scipy scikit-learn librosa soundfile pandas
       - run: pytest -q
